@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISMAÉ Beauty</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="skintific-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a class="navbar-brand">ISMAÉ</a>
+
+    <ul class="navbar-nav mx-auto">
+        <li class="nav-item active-page">
+    <a class="nav-link" href="index.html">Home</a>
+</li>
+        
+        
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="makeup.html">
+        Makeup
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+            <h5>Face</h5>
+
+            <a href="makeup.html#foundation">Foundation</a>
+            <a href="makeup.html#blusher">Blusher</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Eyes</h5>
+
+            <a href="makeup.html#eyebrow">Eyebrow</a>
+            <a href="makeup.html#mascara">Mascara</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Lips</h5>
+
+            <a href="makeup.html#lipstick">Lipstick</a>
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="skincare.html">
+        Skincare
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Basic Care</h5>
+
+            <a href="skincare.html#cleanser">Cleanser</a>
+            <a href="skincare.html#toner">Toner</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Treatment</h5>
+
+            <a href="skincare.html#serum">Serum</a>
+            <a href="skincare.html#moisturiser">Moisturiser</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Protection</h5>
+
+            <a href="skincare.html#sunscreen">Sunscreen</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="fragrance.html">
+        Fragrance
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Her Collection</h5>
+
+            <a href="fragrance.html#Her Collection 🌸">Floral & Sweet</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>His Collection</h5>
+
+            <a href="fragrance.html#His Collection 🖤">Fresh & Woody</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Shared Collection</h5>
+
+            <a href="fragrance.html#Shared Collection 🌿">Clean & Unisex</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item">
+            <a class="nav-link" href="guide.html">Guide</a>
+        </li>
+    </ul>
+
+    <div class="d-flex align-items-center ms-auto gap-2">
+
+        <span id="userStatus" class="me-2"></span>
+
+        <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+        <a href="register.html" class="btn btn-pink btn-sm">Register</a>
+
+        <button class="btn btn-dark btn-sm" onclick="viewCart()">
+            Cart 🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="logoutBtn"
+            class="btn btn-outline-dark btn-sm"
+            onclick="logout()"
+            style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- LOGOUT POPUP -->
+<div id="logoutPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">💖</div>
+
+        <h4>Logout?</h4>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div id="logoutButtons">
+
+            <button class="btn btn-outline-dark"
+            onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button class="btn btn-pink"
+            onclick="confirmLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD TO CART POPUP -->
+<div id="cartPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">✓</div>
+
+        <h4>Added to Cart!</h4>
+
+        <p>Item successfully added to your cart 🛒</p>
+
+    </div>
+
+</div>
+
+<!-- =========================
+      BRAND HERO BANNER
+========================= -->
+
+<section class="brand-hero">
+
+    <img src="skintific banner.png" class="hero-image">
+
+
+</section>
+
+<div class="text-center py-4">
+
+<a href="#featured" class="hero-btn">
+
+Explore Collection
+
+</a>
+
+</div>
+
+<!-- FEATURED COLLECTION -->
+
+<section id="featured" class="featured-collection">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+FEATURED COLLECTION
+
+</p>
+
+<h2 class="brand-section-title">
+
+We Repair Your Skin Barrier
+
+</h2>
+
+<div class="featured-product">
+
+<div class="featured-image">
+
+<img
+id="foundationImage"
+src="skintific product 1.webp"
+class="product-image">
+
+</div>
+
+<div class="featured-content">
+
+<h3>
+
+[JEFFREE STAR APPROVED] Cover Glow Perfect Cushion
+
+</h3>
+
+<p>
+
+Instant glow, soft-blurred skin, smooth poreless-looking radiance, and long-lasting dewy coverage in one pink cushion.
+
+</p>
+
+<h4>
+
+RM55
+
+</h4>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="foundationShade"
+class="shade-dropdown"
+onchange="changeFoundationImage()">
+
+<option>00 Porcelain</option>
+
+<option>01C Rose Ivory</option>
+
+<option>0CN Cool Porcelain</option>
+
+<option>01 Vanilla</option>
+
+<option>1CN Cool Vanilla</option>
+
+<option>02 Ivory</option>
+
+<option>2CN Cool Ivory</option>
+
+<option>02G Golden Ivory</option>
+
+<option>03 Petal</option>
+
+<option>03C Cool Petal</option>
+
+<option>03G Golden Almond</option>
+
+<option>04 Beige</option>
+
+<option>5CN Cool Walnut</option>
+
+<option>05 Sand</option>
+
+<option>05W Warm Sand</option>
+
+</select>
+
+<div class="featured-btn">
+
+<button
+class="btn btn-outline-dark"
+onclick="addToCart(
+'[JEFFREE STAR APPROVED] Cover Glow Perfect Cushion',
+55,
+document.getElementById('foundationImage').src,
+document.getElementById('foundationShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button
+class="btn btn-pink"
+onclick="buyNow(
+'[JEFFREE STAR APPROVED] Cover Glow Perfect Cushion',
+55,
+document.getElementById('foundationImage').src,
+document.getElementById('foundationShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      NEW ARRIVALS
+========================== -->
+
+<section class="arrival-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+NEW ARRIVALS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Fresh Picks For You
+
+</h2>
+
+<div class="arrival-grid">
+
+<div class="arrival-card">
+
+<img src="skintific product 2.webp" class="product-image">
+
+<h4>Niacinamide Brightening Daily Quick Mask (30pcs)</h4>
+
+<p>RM29</p>
+
+<div class="button-group">
+
+<button class="btn btn-outline-dark"
+onclick="addToCart('Niacinamide Brightening Daily Quick Mask (30pcs)',29,'skintific product 2.webp')">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow('Niacinamide Brightening Daily Quick Mask (30pcs)',29,'skintific product 2.webp')">
+
+Buy Now
+
+</button>
+</div>
+</div>
+
+<div class="arrival-card">
+
+<img
+id="powderFoundationImage"
+src="skintific product 3.webp"
+class="product-image">
+
+<h4>Ultra Cover Powder Foundation</h4>
+
+<p>RM38</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="powderFoundationShade"
+class="shade-dropdown"
+onchange="changePowderFoundationImage()">
+
+<option>00 Porcelain</option>
+
+<option>00C Lace</option>
+
+<option>0CN Cool Porcelaine</option>
+
+<option>01 Vanilla</option>
+
+<option>1WN Ecru Vanilla</option>
+
+<option>02 Ivory</option>
+
+<option>03 Petal</option>
+
+<option>03A Almond</option>
+
+<option>04 Beige</option>
+
+<option>4CN Pure Beige</option>
+
+<option>04C Rose Beige</option>
+
+<option>5NW Almond Sand</option>
+
+<option>5WN Sand</option>
+
+<option>6NW Almond Honey</option>
+
+<option>6WN Honey</option>
+
+<option>7NW Almond Caramel</option>
+
+<option>8NC Pure Toffee</option>
+
+</select>
+
+<div class="button-group">
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Ultra Cover Powder Foundation',
+35,
+document.getElementById('powderFoundationImage').src,
+document.getElementById('powderFoundationShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Ultra Cover Powder Foundation',
+35,
+document.getElementById('powderFoundationImage').src,
+document.getElementById('powderFoundationShade').value
+)">
+
+Buy Now
+
+</button>
+</div>
+</div>
+
+<div class="arrival-card">
+
+<img src="skintific product 4.webp" class="product-image">
+
+<h4>All Day Protect Tinted Serum Sunscreen SPF 50+ PA++++</h4>
+
+<p>RM34</p>
+
+<div class="button-group">
+
+<button class="btn btn-outline-dark"
+onclick="addToCart('All Day Protect Tinted Serum Sunscreen SPF 50+ PA++++',34,'skintific product 4.webp')">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow('All Day Protect Tinted Serum Sunscreen SPF 50+ PA++++',34,'skintific product 4.webp')">
+
+Buy Now
+
+</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      BEST SELLERS
+========================== -->
+
+<section class="best-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+BEST SELLERS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Customer's Favourite
+
+</h2>
+
+<div class="best-grid">
+
+<div class="best-card">
+
+<img src="skintific product 5.webp" class="product-image">
+
+<h4>Radiance Booster Serum Spray</h4>
+
+<p>RM31.80</p>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart('Radiance Booster Serum Spray',31.80,'skintific product 5.webp')">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow('Radiance Booster Serum Spray',31.80,'skintific product 5.webp')">
+
+Buy Now
+
+</button>
+
+</div>
+
+<div class="best-card">
+
+<img src="skintific product 6.webp" class="product-image">
+
+<h4>5X Ceramide Barrier Repair Moisture Gel</h4>
+
+<p>RM29</p>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart('5X Ceramide Barrier Repair Moisture Gel',29,'skintific product 6.webp')">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow('5X Ceramide Barrier Repair Moisture Gel',29,'skintific product 6.webp')">
+
+Buy Now
+
+</button>
+
+</div>
+
+<div class="best-card">
+
+<img
+id="lipSerumImage"
+src="skintific product 7.webp"
+class="product-image">
+
+<h4>Peptide Brightening Lip Serum</h4>
+
+<p>RM36</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="lipSerumShade"
+class="shade-dropdown"
+onchange="changeLipSerumImage()">
+
+<option>Clear</option>
+
+<option>Cherry Red Fresh</option>
+
+<option>Baby Pink Fresh</option>
+
+<option>Dusty Rose</option>
+
+<option>Pink Ballet</option>
+
+<option>Pink Berry</option>
+
+<option>Pink Berry Fresh</option>
+
+<option>Coral Rose Fresh</option>
+
+<option>Peach Rose Fresh</option>
+
+<option>Soft Mocha</option>
+
+<option>Juicy Peach</option>
+
+<option>Berry Velvet</option>
+
+<option>Fine Wine</option>
+
+<option>Toast Brick</option>
+
+<option>Warm Cocoa</option>
+
+<option>Cinnamon Rose</option>
+
+<option>Guava Flush</option>
+
+</select>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Peptide Brightening Lip Serum',
+36,
+document.getElementById('lipSerumImage').src,
+document.getElementById('lipSerumShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Peptide Brightening Lip Serum',
+36,
+document.getElementById('lipSerumImage').src,
+document.getElementById('lipSerumShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      CUSTOMER REVIEWS
+========================== -->
+
+<section class="review-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+CUSTOMER REVIEWS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Loved by Malaysian Beauty Lovers
+
+</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"The foundation feels so lightweight and lasts all day.
+Definitely my favourite SimplySiti product!"
+
+</p>
+
+<h5>
+
+— Aisyah, Shah Alam
+
+</h5>
+
+</div>
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"I've been using the lipstick every day.
+The colour is beautiful and comfortable."
+
+</p>
+
+<h5>
+
+— Nurul, Johor
+
+</h5>
+
+</div>
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"The compact powder gives such a smooth finish.
+Highly recommended!"
+
+</p>
+
+<h5>
+
+— Amira, Kuala Lumpur
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+<h3
+style="font-family:'Brush Script MT',cursive;
+font-size:42px;">
+
+ISMAÉ
+
+</h3>
+
+<p>
+
+Inspired by Malaysian Beauty Brands ✨
+
+</p>
+
+<p>
+
+© 2026 ISMAÉ Beauty. All Rights Reserved.
+
+</p>
+
+</footer>
+
+<button id="topBtn">
+    ↑
+</button>
+
+<!-- IMAGE MODAL -->
+<div id="imageModal">
+
+    <span>&times;</span>
+
+    <img id="modalImage">
+
+</div>
+
+<script>
+
+const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = currentUser
+    ? `cart_${currentUser.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+function updateCartBadge(){
+
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+    const cartKey = currentUser
+        ? `cart_${currentUser.name}`
+        : "cart_guest";
+
+    let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+    document.getElementById("cartCount").innerText =
+        cart.reduce((total,item)=>total+item.qty,0);
+
+}
+
+updateCartBadge();
+
+function addToCart(name,price,image,shade){
+
+    console.log("CLICK");
+
+    let existing = cart.find(item =>
+item.name===name &&
+item.shade===shade
+);
+
+    if(existing){
+
+        existing.qty++;
+
+    }else{
+
+        cart.push({
+
+            name:name,
+            price:price,
+            image:image,
+            shade:shade,
+            qty:1
+
+        });
+
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+
+    updateCartBadge();
+
+    document.getElementById("cartPopup").style.display = "flex";
+
+    setTimeout(function(){
+
+        document.getElementById("cartPopup").style.display = "none";
+
+    },1200);
+
+}
+
+function buyNow(name,price,image,shade){
+
+    let checkoutItems = [
+
+        {
+
+            name:name,
+            price:price,
+            image:image,
+            shade:shade,
+            qty:1
+
+        }
+
+    ];
+
+    localStorage.setItem(
+        "checkoutItems",
+        JSON.stringify(checkoutItems)
+    );
+
+    window.location.href = "checkout.html";
+
+}
+
+function viewCart(){
+
+    window.location.href = "cart.html";
+
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 300){
+            topBtn.style.display = "block";
+        }else{
+            topBtn.style.display = "none";
+        }
+
+    });
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+updateCartBadge();
+
+const status = document.getElementById("userStatus");
+const logoutBtn = document.getElementById("logoutBtn");
+
+if(currentUser && currentUser.name){
+
+    status.innerText = `Hi, ${currentUser.name} 💎`;
+
+    logoutBtn.style.display = "inline-block";
+
+    document.querySelector('a[href="login.html"]').style.display = "none";
+    document.querySelector('a[href="register.html"]').style.display = "none";
+
+}else{
+
+    status.innerText = "Guest";
+
+    logoutBtn.style.display = "none";
+
+}
+
+function logout(){
+
+    document.getElementById("logoutPopup").style.display = "flex";
+
+}
+
+function closeLogoutPopup(){
+
+    document.getElementById("logoutPopup").style.display = "none";
+
+}
+
+function confirmLogout(){
+
+    localStorage.removeItem("userSession");
+
+    document.getElementById("logoutPopup").style.display = "none";
+
+    window.location.href = "index.html";
+
+}
+
+const modal = document.getElementById("imageModal");
+
+const modalImg = document.getElementById("modalImage");
+
+document.querySelectorAll(".product-image").forEach(img=>{
+
+    img.addEventListener("click",function(){
+
+        modal.style.display="flex";
+
+        modalImg.src=this.src;
+
+    });
+
+});
+
+modal.querySelector("span").onclick=function(){
+
+    modal.style.display="none";
+
+}
+
+modal.onclick=function(e){
+
+    if(e.target===modal){
+
+        modal.style.display="none";
+
+    }
+
+}
+
+function changeFoundationImage(){
+
+const shade=document.getElementById("foundationShade").value;
+
+const image=document.getElementById("foundationImage");
+
+if(shade==="00 Porcelain"){
+
+image.src="s 00 porcelain.webp";
+
+}
+
+else if(shade==="01C Rose Ivory"){
+
+image.src="s 01c rose ivory.webp";
+
+}
+
+else if(shade==="0CN Cool Porcelain"){
+
+image.src="s 0cn cool porcelain.webp";
+
+}
+
+else if(shade==="01 Vanilla"){
+
+image.src="s 01 vanilla.webp";
+
+}
+
+else if(shade==="1CN Cool Vanilla"){
+
+image.src="s 1cn cool vanilla.webp";
+
+}
+
+else if(shade==="02 Ivory"){
+
+image.src="s 02 ivory.webp";
+
+}
+
+else if(shade==="2CN Cool Ivory"){
+
+image.src="s 2cn cool ivory.webp";
+
+}
+
+else if(shade==="02G Golden Ivory"){
+
+image.src="s 02g golden ivory.webp";
+
+}
+
+else if(shade==="03 Petal"){
+
+image.src="s 03 petal.webp";
+
+}
+
+else if(shade==="03C Cool Petal"){
+
+image.src="s 03c cool petal.webp";
+
+}
+
+else if(shade==="03G Golden Almond"){
+
+image.src="s 03g golden almond.webp";
+
+}
+
+else if(shade==="04 Beige"){
+
+image.src="s 04 beige.webp";
+
+}
+
+else if(shade==="5CN Cool Walnut"){
+
+image.src="s 5cn cool walnut.webp";
+
+}
+
+else if(shade==="05 Sand"){
+
+image.src="s 05 sand.webp";
+
+}
+
+else if(shade==="05W Warm Sand"){
+
+image.src="s 05w warm sand.webp";
+
+}
+
+}
+
+function changePowderFoundationImage(){
+
+const shade=document.getElementById("powderFoundationShade").value;
+
+const image=document.getElementById("powderFoundationImage");
+
+if(shade==="00 Porcelain"){
+
+image.src="s 00 porcelain pf.webp";
+
+}
+
+else if(shade==="00C Lace"){
+
+image.src="s 00c lace pf.webp";
+
+}
+
+else if(shade==="0CN Cool Porcelaine"){
+
+image.src="s 0cn cool porcelaine pf.webp";
+
+}
+
+else if(shade==="01 Vanilla"){
+
+image.src="s 01 vanilla pf.webp";
+
+}
+
+else if(shade==="1WN Ecru Vanilla"){
+
+image.src="s 1wn ecru vanilla pf.webp";
+
+}
+
+else if(shade==="02 Ivory"){
+
+image.src="s 02 ivory pf.webp";
+
+}
+
+else if(shade==="03 Petal"){
+
+image.src="s 03 petal pf.webp";
+
+}
+
+else if(shade==="03A Almond"){
+
+image.src="s 03a almond pf.webp";
+
+}
+
+else if(shade==="04 Beige"){
+
+image.src="s 04 beige pf.webp";
+
+}
+
+else if(shade==="4CN Pure Beige"){
+
+image.src="s 4nc pure beige pf.webp";
+
+}
+
+else if(shade==="04C Rose Beige"){
+
+image.src="s 04c rose beige pf.webp";
+
+}
+
+else if(shade==="5NW Almond Sand"){
+
+image.src="s 5nw almond sand pf.webp";
+
+}
+
+else if(shade==="5WN Sand"){
+
+image.src="s 5wn sand pf.webp";
+
+}
+
+else if(shade==="6NW Almond Honey"){
+
+image.src="s 6nw almond honey pf.webp";
+
+}
+
+else if(shade==="6WN Honey"){
+
+image.src="s 6wn honey pf.webp";
+
+}
+
+else if(shade==="7NW Almond Caramel"){
+
+image.src="s 7nw almond caramel pf.webp";
+
+}
+
+else if(shade==="8NC Pure Toffee"){
+
+image.src="s 8nc pure toffee pf.webp";
+
+}
+
+}
+
+function changeLipSerumImage(){
+
+const shade=document.getElementById("lipSerumShade").value;
+
+const image=document.getElementById("lipSerumImage");
+
+if(shade==="Clear"){
+
+image.src="s clear.webp";
+
+}
+
+else if(shade==="Cherry Red Fresh"){
+
+image.src="s cherry red fresh.webp";
+
+}
+
+else if(shade==="Baby Pink Fresh"){
+
+image.src="s baby pink fresh.webp";
+
+}
+
+else if(shade==="Dusty Rose"){
+
+image.src="s dusty rose.webp";
+
+}
+
+else if(shade==="Pink Ballet"){
+
+image.src="s pink ballet.webp";
+
+}
+
+else if(shade==="Pink Berry"){
+
+image.src="s pink berry.webp";
+
+}
+
+else if(shade==="Pink Berry Fresh"){
+
+image.src="s pink berry fresh.webp";
+
+}
+
+else if(shade==="Coral Rose Fresh"){
+
+image.src="s coral rose fresh.webp";
+
+}
+
+else if(shade==="Peach Rose Fresh"){
+
+image.src="s peach rose fresh.webp";
+
+}
+
+else if(shade==="Soft Mocha"){
+
+image.src="s soft mocha.webp";
+
+}
+
+else if(shade==="Juicy Peach"){
+
+image.src="s juicy peach.webp";
+
+}
+
+else if(shade==="Berry Velvet"){
+
+image.src="s berry velvet.webp";
+
+}
+
+else if(shade==="Fine Wine"){
+
+image.src="s fine wine.webp";
+
+}
+
+else if(shade==="Toast Brick"){
+
+image.src="s toast brick.webp";
+
+}
+
+else if(shade==="Warm Cocoa"){
+
+image.src="s warm cocoa.webp";
+
+}
+
+else if(shade==="Cinnamon Rose"){
+
+image.src="s cinnamon rose.webp";
+
+}
+
+else if(shade==="Guava Flush"){
+
+image.src="s guava flush.webp";
+
+}
+
+}
+
+</script>
+
+
+
+

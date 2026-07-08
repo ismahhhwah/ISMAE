@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISMAÉ Beauty</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="simplysiti-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a class="navbar-brand">ISMAÉ</a>
+
+    <ul class="navbar-nav mx-auto">
+        <li class="nav-item active-page">
+    <a class="nav-link" href="index.html">Home</a>
+</li>
+        
+        
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="makeup.html">
+        Makeup
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+            <h5>Face</h5>
+
+            <a href="makeup.html#foundation">Foundation</a>
+            <a href="makeup.html#blusher">Blusher</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Eyes</h5>
+
+            <a href="makeup.html#eyebrow">Eyebrow</a>
+            <a href="makeup.html#mascara">Mascara</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Lips</h5>
+
+            <a href="makeup.html#lipstick">Lipstick</a>
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="skincare.html">
+        Skincare
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Basic Care</h5>
+
+            <a href="skincare.html#cleanser">Cleanser</a>
+            <a href="skincare.html#toner">Toner</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Treatment</h5>
+
+            <a href="skincare.html#serum">Serum</a>
+            <a href="skincare.html#moisturiser">Moisturiser</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Protection</h5>
+
+            <a href="skincare.html#sunscreen">Sunscreen</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="fragrance.html">
+        Fragrance
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Her Collection</h5>
+
+            <a href="fragrance.html#Her Collection 🌸">Floral & Sweet</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>His Collection</h5>
+
+            <a href="fragrance.html#His Collection 🖤">Fresh & Woody</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Shared Collection</h5>
+
+            <a href="fragrance.html#Shared Collection 🌿">Clean & Unisex</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item">
+            <a class="nav-link" href="guide.html">Guide</a>
+        </li>
+    </ul>
+
+    <div class="d-flex align-items-center ms-auto gap-2">
+
+        <span id="userStatus" class="me-2"></span>
+
+        <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+        <a href="register.html" class="btn btn-pink btn-sm">Register</a>
+
+        <button class="btn btn-dark btn-sm" onclick="viewCart()">
+            Cart 🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="logoutBtn"
+            class="btn btn-outline-dark btn-sm"
+            onclick="logout()"
+            style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- LOGOUT POPUP -->
+<div id="logoutPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">💖</div>
+
+        <h4>Logout?</h4>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div id="logoutButtons">
+
+            <button class="btn btn-outline-dark"
+            onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button class="btn btn-pink"
+            onclick="confirmLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD TO CART POPUP -->
+<div id="cartPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">✓</div>
+
+        <h4>Added to Cart!</h4>
+
+        <p>Item successfully added to your cart 🛒</p>
+
+    </div>
+
+</div>
+
+<div id="imageModal">
+
+    <span>&times;</span>
+
+    <img id="modalImage">
+
+</div>
+
+<!-- =========================
+      BRAND HERO BANNER
+========================= -->
+
+<section class="brand-hero">
+
+    <img src="simplysiti banner.png" class="hero-image">
+
+
+</section>
+
+<div class="text-center py-4">
+
+<a href="#featured" class="hero-btn">
+
+Explore Collection
+
+</a>
+
+</div>
+
+<!-- FEATURED COLLECTION -->
+
+<section id="featured" class="featured-collection">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+FEATURED COLLECTION
+
+</p>
+
+<h2 class="brand-section-title">
+
+SimplySiti Perfect Look Foundation
+
+</h2>
+
+<div class="featured-product">
+
+<div class="featured-image">
+
+<img
+id="foundationImage"
+src="simplysiti product 1.png"
+class="product-image">
+
+</div>
+
+<div class="featured-content">
+
+<h3>
+
+Argan Wonder Foundation Natural Beige
+
+</h3>
+
+<p>
+
+Create a naturally flawless complexion with
+lightweight coverage that blends effortlessly
+into your skin while staying comfortable all day.
+
+</p>
+
+<h4>
+
+RM39
+
+</h4>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="faceShade"
+class="shade-dropdown"
+onchange="changeFoundationImage()">
+
+    <option>Light Beige FCF01</option>
+
+    <option>Natural Beige</option>
+
+    <option>Coco Beige</option>
+
+</select>
+
+<div class="featured-btn">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart(
+'Argan Wonder Foundation Natural Beige',
+39,
+document.getElementById('foundationImage').src,
+document.getElementById('faceShade').value
+    )">
+
+        Add to Cart
+
+</button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow(
+'Argan Wonder Foundation Natural Beige',
+39,
+document.getElementById('foundationImage').src,
+document.getElementById('faceShade').value
+    )">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      NEW ARRIVALS
+========================== -->
+
+<section class="arrival-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+NEW ARRIVALS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Fresh Picks For You
+
+</h2>
+
+<div class="arrival-grid">
+
+<div class="arrival-card">
+
+<img
+id="lipstickImage"
+src="simplysiti product 2.png"
+class="product-image">
+
+<h4>SimplySiti Matte Lipstick</h4>
+
+<p>RM29</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="lipShade"
+class="shade-dropdown"
+onchange="changeLipstickImage()">
+
+    <option>Parfait Peach</option>
+
+    <option>Sand Nude</option>
+
+    <option>Ruby Red</option>
+
+    <option>Rose Pink</option>
+
+    <option>Blush Brown</option>
+
+</select>
+
+<div class="button-group">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart(
+'SimplySiti Matte Lipstick',
+29,
+document.getElementById('lipstickImage').src,
+document.getElementById('lipShade').value
+    )">
+
+        Add to Cart
+
+</button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow(
+'SimplySiti Matte Lipstick',
+29,
+document.getElementById('lipstickImage').src,
+document.getElementById('lipShade').value
+    )">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+<div class="arrival-card">
+
+<img src="simplysiti product 3.webp" class="product-image">
+
+<h4>Simply Elegant Exclusive Edition 2 Way Cake</h4>
+
+<p>RM40</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select id="2waycakeShade" class="shade-dropdown">
+
+    <option>Light Beige</option>
+
+    <option>Natural Beige</option>
+
+    <option>Deep Beige</option>
+
+</select>
+
+<div class="button-group">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart(
+'Simply Elegant Exclusive Edition 2 Way Cake',
+40,
+'simplysiti product 3.webp',
+document.getElementById('2waycakeShade').value
+    )">
+
+        Add to Cart
+
+</button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow(
+'Simply Elegant Exclusive Edition 2 Way Cake',
+40,
+'simplysiti product 3.webp',
+document.getElementById('2waycakeShade').value
+    )">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+
+<div class="arrival-card">
+
+<img src="simplysiti product 4.webp" class="product-image">
+
+<h4>SimplySiti Fresh Colour Lash Extension Mascara FCR01</h4>
+
+<p>RM20</p>
+
+
+<div class="button-group">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart('Simplysiti Fresh Colour Lash Extension Mascara FCR01',20,'simplysiti product 4.webp')">
+
+        Add to Cart
+
+    </button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow('Simplysiti Fresh Colour Lash Extension Mascara FCR01',20,'simplysiti product 4.webp')">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+<!-- ==========================
+      BEST SELLERS
+========================== -->
+
+<section class="best-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+BEST SELLERS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Customer's Favourite
+
+</h2>
+
+<div class="best-grid">
+
+<div class="best-card">
+
+<img
+id="blusherImage"
+src="simplysiti product 5.webp"
+class="product-image">
+
+<h4>Fresh Color Blusher</h4>
+
+<p>RM10</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="blusherShade"
+class="shade-dropdown"
+onchange="changeBlusherImage()">
+
+    <option>Crush Pink FCB01</option>
+
+    <option>Prism Mauve FCB02</option>
+
+    <option>Cosmic Brown FCB03</option>
+
+</select>
+
+<div class="button-group">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart(
+'Fresh Color Blusher',
+10,
+document.getElementById('blusherImage').src,
+document.getElementById('blusherShade').value
+    )">
+
+        Add to Cart
+
+</button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow(
+'Fresh Color Blusher',
+10,
+document.getElementById('blusherImage').src,
+document.getElementById('blusherShade').value
+    )">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+<div class="best-card">
+
+<img
+id="browImage"
+src="simplysiti product 6.png"
+class="product-image">
+
+<h4>Fresh Color Brow Duo Pencil + Mascara</h4>
+
+<p>RM15.40</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="browShade"
+class="shade-dropdown"
+onchange="changeBrowImage()">
+
+    <option>Brown FBM01</option>
+
+    <option>Dark Brown FBM02</option>
+
+</select>
+
+<div class="button-group">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart(
+'Fresh Color Brow Duo Pencil + Mascara',
+15.40,
+document.getElementById('browImage').src,
+document.getElementById('browShade').value
+    )">
+
+        Add to Cart
+
+</button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow(
+'Fresh Color Brow Duo Pencil + Mascara',
+15.80,
+document.getElementById('browImage').src,
+document.getElementById('browShade').value
+    )">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+<div class="best-card">
+
+<img src="simplysiti product 7.webp" class="product-image">
+
+<h4>Fresh Colour Matte Setting Spray</h4>
+
+<p>RM13</p>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart('Fresh Colour Matte Setting Spray',13,'simplysiti product 7.webp')">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow('Fresh Colour Matte Setting Spray',13,'simplysiti product 7.webp')">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      CUSTOMER REVIEWS
+========================== -->
+
+<section class="review-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+CUSTOMER REVIEWS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Loved by Malaysian Beauty Lovers
+
+</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"The foundation feels so lightweight and lasts all day.
+Definitely my favourite SimplySiti product!"
+
+</p>
+
+<h5>
+
+— Aisyah, Shah Alam
+
+</h5>
+
+</div>
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"I've been using the lipstick every day.
+The colour is beautiful and comfortable."
+
+</p>
+
+<h5>
+
+— Nurul, Johor
+
+</h5>
+
+</div>
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"The compact powder gives such a smooth finish.
+Highly recommended!"
+
+</p>
+
+<h5>
+
+— Amira, Kuala Lumpur
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+<h3
+style="font-family:'Brush Script MT',cursive;
+font-size:42px;">
+
+ISMAÉ
+
+</h3>
+
+<p>
+
+Inspired by Malaysian Beauty Brands ✨
+
+</p>
+
+<p>
+
+© 2026 ISMAÉ Beauty. All Rights Reserved.
+
+</p>
+
+</footer>
+
+<button id="topBtn">
+    ↑
+</button>
+
+<script>
+
+const user = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = user
+    ? `cart_${user.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+function updateCartBadge(){
+
+    const user = JSON.parse(localStorage.getItem("userSession"));
+
+    const cartKey = user
+        ? `cart_${user.name}`
+        : "cart_guest";
+
+    let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+    document.getElementById("cartCount").innerText =
+        cart.reduce((total,item)=>total+item.qty,0);
+
+}
+
+updateCartBadge();
+
+function addToCart(name,price,image,shade){
+
+    console.log("CLICK");
+
+    let existing = cart.find(item =>
+    item.name === name &&
+    item.shade === shade
+);
+
+    if(existing){
+
+        existing.qty++;
+
+    }else{
+
+       cart.push({
+
+name:name,
+
+price:price,
+
+image:image,
+
+shade:shade,
+
+qty:1
+
+});
+
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+
+    updateCartBadge();
+
+    document.getElementById("cartPopup").style.display = "flex";
+
+    setTimeout(function(){
+
+        document.getElementById("cartPopup").style.display = "none";
+
+    },1200);
+
+}
+
+function buyNow(name,price,image,shade){
+
+    let checkoutItems = [
+
+      {
+
+name:name,
+
+price:price,
+
+image:image,
+
+shade:shade,
+
+qty:1
+
+}
+
+    ];
+
+    localStorage.setItem(
+        "checkoutItems",
+        JSON.stringify(checkoutItems)
+    );
+
+    window.location.href = "checkout.html";
+
+}
+
+function viewCart(){
+
+    window.location.href = "cart.html";
+
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 300){
+            topBtn.style.display = "block";
+        }else{
+            topBtn.style.display = "none";
+        }
+
+    });
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+updateCartBadge();
+
+const status = document.getElementById("userStatus");
+const logoutBtn = document.getElementById("logoutBtn");
+
+const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+if(currentUser && currentUser.name){
+
+    status.innerText = `Hi, ${currentUser.name} 💎`;
+
+    logoutBtn.style.display = "inline-block";
+
+    document.querySelector('a[href="login.html"]').style.display = "none";
+    document.querySelector('a[href="register.html"]').style.display = "none";
+
+}else{
+
+    status.innerText = "Guest";
+
+    logoutBtn.style.display = "none";
+
+}
+
+</script>
+
+<script>
+
+const modal = document.getElementById("imageModal");
+
+const modalImg = document.getElementById("modalImage");
+
+document.querySelectorAll(".product-image").forEach(img=>{
+
+    img.addEventListener("click",function(){
+
+        modal.style.display="flex";
+
+        modalImg.src=this.src;
+
+    });
+
+});
+
+modal.querySelector("span").onclick=function(){
+
+    modal.style.display="none";
+
+}
+
+modal.onclick=function(e){
+
+    if(e.target===modal){
+
+        modal.style.display="none";
+
+    }
+
+}
+
+function logout(){
+
+    document.getElementById("logoutPopup").style.display = "flex";
+
+}
+
+function closeLogoutPopup(){
+
+    document.getElementById("logoutPopup").style.display = "none";
+
+}
+
+function confirmLogout(){
+
+    localStorage.removeItem("userSession");
+
+    document.getElementById("logoutPopup").style.display = "none";
+
+    window.location.href = "index.html";
+
+}
+
+function changeFoundationImage(){
+
+    const shade = document.getElementById("faceShade").value;
+    const image = document.getElementById("foundationImage");
+
+    if(shade === "Light Beige FCF01"){
+
+        image.src = "simplysiti light beige.webp";
+
+    }
+
+    else if(shade === "Natural Beige"){
+
+        image.src = "simplysiti natural beige.webp";
+
+    }
+
+    else if(shade === "Coco Beige"){
+
+        image.src = "simplysiti coco beige.webp";
+
+    }
+
+}
+
+function changeLipstickImage(){
+
+    const shade = document.getElementById("lipShade").value;
+    const image = document.getElementById("lipstickImage");
+
+    if(shade === "Parfait Peach"){
+
+        image.src = "simplysiti parfait peach.webp";
+
+    }
+
+    else if(shade === "Sand Nude"){
+
+        image.src = "simplysiti sand nude.webp";
+
+    }
+
+    else if(shade === "Ruby Red"){
+
+        image.src = "simplysiti ruby red.webp";
+
+    }
+
+    else if(shade === "Rose Pink"){
+
+        image.src = "simplysiti rose pink.webp";
+
+    }
+
+    else if(shade === "Blush Brown"){
+
+        image.src = "simplysiti blush brown.webp";
+
+    }
+
+}
+
+function changeBlusherImage(){
+
+    const shade = document.getElementById("blusherShade").value;
+    const image = document.getElementById("blusherImage");
+
+    if(shade === "Crush Pink FCB01"){
+
+        image.src = "simplysiti crush pink fcb01.webp";
+
+    }
+
+    else if(shade === "Prism Mauve FCB02"){
+
+        image.src = "simplysiti prism mauve fcb02.webp";
+
+    }
+
+    else if(shade === "Cosmic Brown FCB03"){
+
+        image.src = "simplysiti cosmic brown fcb03.webp";
+
+    }
+
+}
+
+function changeBrowImage(){
+
+    const shade = document.getElementById("browShade").value;
+    const image = document.getElementById("browImage");
+
+    if(shade === "Brown FBM01"){
+
+        image.src = "simplysiti brown fbm01.webp";
+
+    }
+
+    else if(shade === "Dark Brown FBM02"){
+
+        image.src = "simplysiti dark brown fbm02.webp";
+
+    }
+
+}
+
+</script>
+
+
+
+
+
+

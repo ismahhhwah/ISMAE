@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISMAÉ Beauty</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="wardah-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a class="navbar-brand">ISMAÉ</a>
+
+    <ul class="navbar-nav mx-auto">
+        <li class="nav-item active-page">
+    <a class="nav-link" href="index.html">Home</a>
+</li>
+        
+        
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="makeup.html">
+        Makeup
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+            <h5>Face</h5>
+
+            <a href="makeup.html#foundation">Foundation</a>
+            <a href="makeup.html#blusher">Blusher</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Eyes</h5>
+
+            <a href="makeup.html#eyebrow">Eyebrow</a>
+            <a href="makeup.html#mascara">Mascara</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Lips</h5>
+
+            <a href="makeup.html#lipstick">Lipstick</a>
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="skincare.html">
+        Skincare
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Basic Care</h5>
+
+            <a href="skincare.html#cleanser">Cleanser</a>
+            <a href="skincare.html#toner">Toner</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Treatment</h5>
+
+            <a href="skincare.html#serum">Serum</a>
+            <a href="skincare.html#moisturiser">Moisturiser</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Protection</h5>
+
+            <a href="skincare.html#sunscreen">Sunscreen</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="fragrance.html">
+        Fragrance
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Her Collection</h5>
+
+            <a href="fragrance.html#Her Collection 🌸">Floral & Sweet</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>His Collection</h5>
+
+            <a href="fragrance.html#His Collection 🖤">Fresh & Woody</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Shared Collection</h5>
+
+            <a href="fragrance.html#Shared Collection 🌿">Clean & Unisex</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item">
+            <a class="nav-link" href="guide.html">Guide</a>
+        </li>
+    </ul>
+
+    <div class="d-flex align-items-center ms-auto gap-2">
+
+        <span id="userStatus" class="me-2"></span>
+
+        <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+        <a href="register.html" class="btn btn-pink btn-sm">Register</a>
+
+        <button class="btn btn-dark btn-sm" onclick="viewCart()">
+            Cart 🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="logoutBtn"
+            class="btn btn-outline-dark btn-sm"
+            onclick="logout()"
+            style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- LOGOUT POPUP -->
+<div id="logoutPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">💖</div>
+
+        <h4>Logout?</h4>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div id="logoutButtons">
+
+            <button class="btn btn-outline-dark"
+            onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button class="btn btn-pink"
+            onclick="confirmLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD TO CART POPUP -->
+<div id="cartPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">✓</div>
+
+        <h4>Added to Cart!</h4>
+
+        <p>Item successfully added to your cart 🛒</p>
+
+    </div>
+
+</div>
+
+<!-- =========================
+      BRAND HERO BANNER
+========================= -->
+
+<section class="brand-hero">
+
+    <img src="wardah banner.png" class="hero-image">
+
+
+</section>
+
+<div class="text-center py-4">
+
+<a href="#featured" class="hero-btn">
+
+Explore Collection
+
+</a>
+
+</div>
+
+<!-- FEATURED COLLECTION -->
+
+<section id="featured" class="featured-collection">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+FEATURED COLLECTION
+
+</p>
+
+<h2 class="brand-section-title">
+
+HALAL GREEN BEAUTY
+
+</h2>
+
+<div class="featured-product">
+
+<div class="featured-image">
+
+<img
+id="foundationImage"
+src="wardah product 1.webp"
+class="product-image">
+
+</div>
+
+<div class="featured-content">
+
+<h3>
+
+Wardah Colorfit Perfect Glow Cushion
+
+</h3>
+
+<p>
+
+Wardah Colorfit Perfect Glow Cushion merupakan base makeup dengan glow finish dan high coverage yang mampu menutupi noda hitam dan bekas jerawat pada wajah. Dilengkapi dengan Glow-Perfecting Pigment yang memberikan efek glow hingga 12 jam tanpa terkesan berminyak serta SkinMatch Technology sehingga warnanya mampu menyatu sempurna dengan warna natural kulit. Formulanya terasa lembap di wajah dan mampu memberikan perlindungan pada kulit. Paling cocok untuk mereka dengan tipe kulit normal to dry karena mampu memberikan healthy-glow finish yang halus dan tidak terasa berminyak pada kulit.
+
+</p>
+
+<h4>
+
+RM39
+
+</h4>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="faceShade"
+class="shade-dropdown"
+onchange="changeFoundationImage()">
+
+    <option>11C Pink Fair</option>
+
+    <option>21C Shell</option>
+
+    <option>21W Linen</option>
+
+    <option>22N Light Ivory</option>
+
+    <option>23W Warm Ivory</option>
+
+    <option>31C Parfait</option>
+
+    <option>31W Creme Beige</option>
+
+    <option>32N Neutral Beige</option>
+
+    <option>33W Olive Beige</option>
+
+    <option>34W Honey</option>
+
+    <option>41W Olive Sand</option>
+
+    <option>42N Neutral Sand</option>
+
+    <option>43W Golden</option>
+
+    <option>52N Almond</option>
+
+</select>
+
+<div class="featured-btn">
+
+    <button
+    class="btn btn-outline-dark"
+    onclick="addToCart(
+'Wardah Colorfit Perfect Glow Cushion',
+39,
+document.getElementById('foundationImage').src,
+document.getElementById('faceShade').value
+    )">
+
+        Add to Cart
+
+</button>
+
+    <button
+    class="btn btn-pink"
+    onclick="buyNow(
+'Wardah Colorfit Perfect Glow Cushion',
+39,
+document.getElementById('foundationImage').src,
+document.getElementById('faceShade').value
+    )">
+
+        Buy Now
+
+    </button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      NEW ARRIVALS
+========================== -->
+
+<section class="arrival-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+NEW ARRIVALS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Fresh Picks For You
+
+</h2>
+
+<div class="arrival-grid">
+
+<div class="arrival-card">
+
+<img
+id="blushImage"
+src="wardah product 2.png"
+class="product-image">
+
+<h4>Colorfit Cream Blush</h4>
+
+<p>RM17</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="blushShade"
+class="shade-dropdown"
+onchange="changeBlushImage()">
+
+    <option>01 Sand Coral</option>
+
+    <option>02 Merry Mauve</option>
+
+    <option>03 Summer Peach</option>
+
+</select>
+
+<div class="button-group">
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Colorfit Cream Blush',
+17,
+document.getElementById('blushImage').src,
+document.getElementById('blushShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Colorfit Cream Blush',
+17,
+document.getElementById('blushImage').src,
+document.getElementById('blushShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="arrival-card">
+
+<img
+id="liquidFoundationImage"
+src="wardah product 3.png"
+class="product-image">
+
+<h4>Lightening Liquid Foundation 6ml</h4>
+
+<p>RM25</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="liquidFoundationShade"
+class="shade-dropdown"
+onchange="changeLiquidFoundationImage()">
+
+<option>01 Light Beige</option>
+
+<option>02 Beige</option>
+
+<option>03 Ivory</option>
+
+<option>04 Natural</option>
+
+</select>
+
+<div class="button-group">
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Lightening Liquid Foundation 6ml',
+25,
+document.getElementById('liquidFoundationImage').src,
+document.getElementById('liquidFoundationShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Lightening Liquid Foundation 6ml',
+25,
+document.getElementById('liquidFoundationImage').src,
+document.getElementById('liquidFoundationShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+<div class="arrival-card">
+
+<img src="wardah product 4.png"
+class="product-image">
+
+<h4>Colorfit Quad Eye Palette Rose Aurora</h4>
+
+<p>RM28</p>
+
+<div class="button-group">
+
+<button class="btn btn-outline-dark"
+onclick="addToCart('Colorfit Quad Eye Palette Rose Aurora',28,'wardah product 4.png')">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow('Colorfit Quad Eye Palette Rose Aurora',28,'wardah product 4.png')">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      BEST SELLERS
+========================== -->
+
+<section class="best-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+BEST SELLERS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Customer's Favourite
+
+</h2>
+
+<div class="best-grid">
+
+<div class="best-card">
+
+<img
+id="contourImage"
+src="wardah product 5.png"
+class="product-image">
+
+<h4>Colorfit Highlight Contour Palette</h4>
+
+<p>RM22</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="contourShade"
+class="shade-dropdown"
+onchange="changeContourImage()">
+
+<option>Light</option>
+
+<option>Medium</option>
+
+</select>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Colorfit Highlight Contour Palette',
+22,
+document.getElementById('contourImage').src,
+document.getElementById('contourShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Colorfit Highlight Contour Palette',
+22,
+document.getElementById('contourImage').src,
+document.getElementById('contourShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+<div class="best-card">
+
+<img
+id="lipCreamImage"
+src="wardah product 6.webp"
+class="product-image">
+
+<h4>Matte Lip Cream</h4>
+
+<p>RM16</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="lipCreamShade"
+class="shade-dropdown"
+onchange="changeLipCreamImage()">
+
+<option>01 Red Dicted</option>
+
+<option>02 Fuschionately</option>
+
+<option>03 See You Latte</option>
+
+<option>04 Pink Me</option>
+
+<option>05 Speachless</option>
+
+<option>06 Feeling Red</option>
+
+<option>07 Hello Ruby</option>
+
+<option>08 Pinkcredible</option>
+
+<option>09 Mauve On</option>
+
+<option>10 Berry Pretty</option>
+
+</select>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Matte Lip Cream',
+16,
+document.getElementById('lipCreamImage').src,
+document.getElementById('lipCreamShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Matte Lip Cream',
+16,
+document.getElementById('lipCreamImage').src,
+document.getElementById('lipCreamShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+<div class="best-card">
+
+<img
+id="powderImage"
+src="wardah product 7.webp"
+class="product-image">
+
+<h4>Wardah Colorfit HD Blurify Loose Powder</h4>
+
+<p>RM31</p>
+
+<h5 class="shade-title">Available Shade</h5>
+
+<select
+id="powderShade"
+class="shade-dropdown"
+onchange="changePowderImage()">
+
+<option>00 Translucent</option>
+
+<option>22N Light Ivory</option>
+
+<option>23W Warm Ivory</option>
+
+<option>32N Neutral Beige</option>
+
+<option>43W Golden Sand</option>
+
+</select>
+
+<button class="btn btn-outline-dark"
+onclick="addToCart(
+'Wardah Colorfit HD Blurify Loose Powder',
+31,
+document.getElementById('powderImage').src,
+document.getElementById('powderShade').value
+)">
+
+Add to Cart
+
+</button>
+
+<button class="btn btn-pink"
+onclick="buyNow(
+'Wardah Colorfit HD Blurify Loose Powder',
+31,
+document.getElementById('powderImage').src,
+document.getElementById('powderShade').value
+)">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+      CUSTOMER REVIEWS
+========================== -->
+
+<section class="review-section">
+
+<div class="container">
+
+<p class="section-subtitle">
+
+CUSTOMER REVIEWS
+
+</p>
+
+<h2 class="brand-section-title">
+
+Loved by Malaysian Beauty Lovers
+
+</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+"I absolutely love this foundation! It feels lightweight, blends effortlessly, and gives my skin a natural radiant finish. It lasts for hours without looking cakey, even in Malaysia's hot weather."
+
+</p>
+
+<h5>
+
+— Nur Aisyah, Petaling Jaya
+
+</h5>
+
+</div>
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐⭐
+
+</div>
+
+<p>
+
+The formula is so comfortable to wear and doesn't make my skin feel heavy. The shade matches perfectly, and the coverage is just right for everyday makeup."
+
+</p>
+
+<h5>
+
+— Sarah Lim, Sarawak
+
+</h5>
+
+</div>
+
+<div class="review-card">
+
+<div class="stars">
+
+⭐⭐⭐⭐☆
+
+</div>
+
+<p>
+
+"Beautiful packaging and excellent quality for the price. It controls oil quite well and gives a smooth finish. I only wish it came with a few more shade options."
+
+</p>
+
+<h5>
+
+— Thra, Kuala Lumpur
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+</section>
+<footer>
+
+<h3
+style="font-family:'Brush Script MT',cursive;
+font-size:42px;">
+
+ISMAÉ
+
+</h3>
+
+<p>
+
+Inspired by Malaysian Beauty Brands ✨
+
+</p>
+
+<p>
+
+© 2026 ISMAÉ Beauty. All Rights Reserved.
+
+</p>
+
+</footer>
+
+<button id="topBtn">
+    ↑
+</button>
+
+<!-- IMAGE MODAL -->
+<div id="imageModal">
+
+    <span>&times;</span>
+
+    <img id="modalImage">
+
+</div>
+
+<script>
+
+const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = currentUser
+    ? `cart_${currentUser.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+function updateCartBadge(){
+
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = currentUser
+    ? `cart_${currentUser.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+    document.getElementById("cartCount").innerText =
+        cart.reduce((total,item)=>total+item.qty,0);
+
+}
+
+updateCartBadge();
+
+function addToCart(name,price,image,shade){
+
+    console.log("CLICK");
+
+   let existing = cart.find(item =>
+item.name===name &&
+item.shade===shade
+);
+
+    if(existing){
+
+        existing.qty++;
+
+    }else{
+
+        cart.push({
+
+            name:name,
+            price:price,
+            image:image,
+            shade:shade,
+            qty:1
+
+        });
+
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+console.log(cart);
+    updateCartBadge();
+
+    document.getElementById("cartPopup").style.display = "flex";
+
+    setTimeout(function(){
+
+        document.getElementById("cartPopup").style.display = "none";
+
+    },1200);
+
+}
+
+function buyNow(name,price,image,shade){
+
+    let checkoutItems = [
+
+        {
+
+            name:name,
+            price:price,
+            image:image,
+            shade:shade,
+            qty:1
+
+        }
+
+    ];
+
+    localStorage.setItem(
+        "checkoutItems",
+        JSON.stringify(checkoutItems)
+    );
+
+    window.location.href = "checkout.html";
+
+}
+
+function viewCart(){
+
+    window.location.href = "cart.html";
+
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 300){
+            topBtn.style.display = "block";
+        }else{
+            topBtn.style.display = "none";
+        }
+
+    });
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+updateCartBadge();
+
+const status = document.getElementById("userStatus");
+const logoutBtn = document.getElementById("logoutBtn");
+
+if(currentUser && currentUser.name){
+
+    status.innerText = `Hi, ${currentUser.name} 💎`;
+
+    logoutBtn.style.display = "inline-block";
+
+    document.querySelector('a[href="login.html"]').style.display = "none";
+    document.querySelector('a[href="register.html"]').style.display = "none";
+
+}else{
+
+    status.innerText = "Guest";
+
+    logoutBtn.style.display = "none";
+
+}
+
+function logout(){
+
+    document.getElementById("logoutPopup").style.display = "flex";
+
+}
+
+function closeLogoutPopup(){
+
+    document.getElementById("logoutPopup").style.display = "none";
+
+}
+
+function confirmLogout(){
+
+    localStorage.removeItem("userSession");
+
+    document.getElementById("logoutPopup").style.display = "none";
+
+    window.location.href = "index.html";
+
+}
+
+const modal = document.getElementById("imageModal");
+
+const modalImg = document.getElementById("modalImage");
+
+document.querySelectorAll(".product-image").forEach(img=>{
+
+    img.addEventListener("click",function(){
+
+        modal.style.display="flex";
+
+        modalImg.src=this.src;
+
+    });
+
+});
+
+modal.querySelector("span").onclick=function(){
+
+    modal.style.display="none";
+
+}
+
+modal.onclick=function(e){
+
+    if(e.target===modal){
+
+        modal.style.display="none";
+
+    }
+
+}
+
+function changeFoundationImage(){
+
+    const shade = document.getElementById("faceShade").value;
+    const image = document.getElementById("foundationImage");
+
+    if(shade === "11C Pink Fair"){
+
+        image.src = "wardah 11c pink fair.webp";
+
+    }
+
+    else if(shade === "21C Shell"){
+
+        image.src = "wardah 21c shell.webp";
+
+    }
+
+    else if(shade === "21W Linen"){
+
+        image.src = "wardah 21w linen.webp";
+
+    }
+
+    else if(shade === "22N Light Ivory"){
+
+        image.src = "wardah 22n light ivory.webp";
+
+    }
+
+    else if(shade === "23W Warm Ivory"){
+
+        image.src = "wardah 23w warm ivory.webp";
+
+    }
+
+      else if(shade === "31C Parfait"){
+
+        image.src = "wardah 31c parfait.webp";
+
+    }
+
+      else if(shade === "31W Creme Beige"){
+
+        image.src = "wardah 31w creme beige.webp";
+
+    }
+
+    else if(shade === "32N Neutral Beige"){
+
+        image.src = "wardah 32n neutral beige.webp";
+
+    }
+
+    else if(shade === "33W Olive Beige"){
+
+        image.src = "wardah 33w olive beige.webp";
+
+    }
+
+    else if(shade === "34W Honey"){
+
+        image.src = "wardah 34w honey.webp";
+
+    }
+
+    else if(shade === "41W Olive Sand"){
+
+        image.src = "wardah 41w olive sand.webp";
+
+    }
+
+    else if(shade === "42N Neutral Sand"){
+
+        image.src = "wardah 42n neutral sand.png";
+
+    }
+
+    else if(shade === "43W Golden"){
+
+        image.src = "wardah 43w golden.webp";
+
+    }
+
+    else if(shade === "52N Almond"){
+
+        image.src = "wardah 52n almond.webp";
+
+    }
+
+}
+
+function changeBlushImage(){
+
+const shade=document.getElementById("blushShade").value;
+
+const image=document.getElementById("blushImage");
+
+if(shade==="01 Sand Coral"){
+
+image.src="wardah 01 sand coral.png";
+
+}
+
+else if(shade==="02 Merry Mauve"){
+
+image.src="wardah 02 merry mauve.png";
+
+}
+
+else if(shade==="03 Summer Peach"){
+
+image.src="wardah 03 summer peach.png";
+
+}
+
+}
+
+function changeLiquidFoundationImage(){
+
+const shade=document.getElementById("liquidFoundationShade").value;
+
+const image=document.getElementById("liquidFoundationImage");
+
+if(shade==="01 Light Beige"){
+
+image.src="wardah 01 light beige.png";
+
+}
+
+else if(shade==="02 Beige"){
+
+image.src="wardah 02 beige.png";
+
+}
+
+else if(shade==="03 Ivory"){
+
+image.src="wardah 03 ivory.png";
+
+}
+
+else if(shade==="04 Natural"){
+
+image.src="wardah 04 natural.png";
+
+}
+
+}
+
+function changeContourImage(){
+
+const shade=document.getElementById("contourShade").value;
+
+const image=document.getElementById("contourImage");
+
+if(shade==="Light"){
+
+image.src="wardah light.webp";
+
+}
+
+else if(shade==="Medium"){
+
+image.src="wardah medium.webp";
+
+}
+
+}
+
+function changeLipCreamImage(){
+
+const shade=document.getElementById("lipCreamShade").value;
+
+const image=document.getElementById("lipCreamImage");
+
+if(shade==="01 Red Dicted"){
+
+image.src="wardah 01 red dicted.webp";
+
+}
+
+else if(shade==="02 Fuschionately"){
+
+image.src="wardah 02 fuschionately.webp";
+
+}
+
+else if(shade==="03 See You Latte"){
+
+image.src="wardah 03 see you latte.png";
+
+}
+
+else if(shade==="04 Pink Me"){
+
+image.src="wardah 04 pink me.webp";
+
+}
+
+else if(shade==="05 Speachless"){
+
+image.src="wardah 05 speachless.webp";
+
+}
+
+else if(shade==="06 Feeling Red"){
+
+image.src="wardah 06 feeling red.webp";
+
+}
+
+else if(shade==="07 Hello Ruby"){
+
+image.src="wardah 07 hello ruby.webp";
+
+}
+
+else if(shade==="08 Pinkcredible"){
+
+image.src="wardah 08 pinkcredible.webp";
+
+}
+
+else if(shade==="09 Mauve On"){
+
+image.src="wardah 09 mauve on.webp";
+
+}
+
+else if(shade==="10 Berry Pretty"){
+
+image.src="wardah 10 berry pretty.webp";
+
+}
+
+}
+
+function changePowderImage(){
+
+const shade=document.getElementById("powderShade").value;
+
+const image=document.getElementById("powderImage");
+
+if(shade==="00 Translucent"){
+
+image.src="wardah 00 translucent.webp";
+
+}
+
+else if(shade==="22N Light Ivory"){
+
+image.src="wardah 22n light ivory lp.webp";
+
+}
+
+else if(shade==="23W Warm Ivory"){
+
+image.src="wardah 23w warm ivory lp.webp";
+
+}
+
+else if(shade==="32N Neutral Beige"){
+
+image.src="wardah 32n neutral beige lp.webp";
+
+}
+
+else if(shade==="43W Golden Sand"){
+
+image.src="wardah 43w golden sand lp.webp";
+
+}
+
+}
+
+</script>
+
+
+
+

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>ISMAÉ Beauty</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a class="navbar-brand">ISMAÉ</a>
+
+    <ul class="navbar-nav mx-auto">
+        <li class="nav-item active-page">
+    <a class="nav-link" href="index.html">Home</a>
+</li>
+        
+        
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="makeup.html">
+        Makeup
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+            <h5>Face</h5>
+
+            <a href="makeup.html#foundation">Foundation</a>
+            <a href="makeup.html#blusher">Blusher</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Eyes</h5>
+
+            <a href="makeup.html#eyebrow">Eyebrow</a>
+            <a href="makeup.html#mascara">Mascara</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Lips</h5>
+
+            <a href="makeup.html#lipstick">Lipstick</a>
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="skincare.html">
+        Skincare
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Basic Care</h5>
+
+            <a href="skincare.html#cleanser">Cleanser</a>
+            <a href="skincare.html#toner">Toner</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Treatment</h5>
+
+            <a href="skincare.html#serum">Serum</a>
+            <a href="skincare.html#moisturiser">Moisturiser</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Protection</h5>
+
+            <a href="skincare.html#sunscreen">Sunscreen</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="fragrance.html">
+        Fragrance
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Her Collection</h5>
+
+            <a href="fragrance.html#Her Collection 🌸">Floral & Sweet</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>His Collection</h5>
+
+            <a href="fragrance.html#His Collection 🖤">Fresh & Woody</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Shared Collection</h5>
+
+            <a href="fragrance.html#Shared Collection 🌿">Clean & Unisex</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item">
+            <a class="nav-link" href="guide.html">Guide</a>
+        </li>
+    </ul>
+
+    <div class="d-flex align-items-center ms-auto gap-2">
+
+        <span id="userStatus" class="me-2"></span>
+
+        <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+        <a href="register.html" class="btn btn-pink btn-sm">Register</a>
+
+        <button class="btn btn-dark btn-sm" onclick="viewCart()">
+            Cart 🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="logoutBtn"
+            class="btn btn-outline-dark btn-sm"
+            onclick="logout()"
+            style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- LOGOUT POPUP -->
+<div id="logoutPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">💖</div>
+
+        <h4>Logout?</h4>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div id="logoutButtons">
+
+            <button class="btn btn-outline-dark"
+            onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button class="btn btn-pink"
+            onclick="confirmLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SLIDER -->
+<div id="beautySlider" class="carousel slide" data-bs-ride="carousel" data-bs-wrap="true" data-bs-interval="2500">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="slider banner 1.png"
+class="d-block w-100 slider-img">
+</div>
+
+<div class="carousel-item">
+<img src="slider banner 2.jpeg"
+class="d-block w-100 slider-img">
+</div>
+
+<div class="carousel-item">
+<img src="slider banner 3.png"
+class="d-block w-100 slider-img">
+</div>
+
+</div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container mt-5">
+
+<h2 class="section-title">Recommended For You</h2>
+
+<div class="product-grid">
+
+<!-- PRODUCT 1 -->
+<div class="card text-center">
+    <img src="home product 1.webp" class="product-image product-fit">
+    <h5>Sobella Silken Cloud Loose Powder</h5>
+    <p>RM45</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Sobella Silken Cloud Loose Powder','RM45','home product 1.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Sobella Silken Cloud Loose Powder',45,'home product 1.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card text-center">
+    <img src="home product 2.png" class="product-image product-fit">
+    <h5>Cheeklit Pressed Blush On Cotton Candy</h5>
+    <p>RM40</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Cheeklit Pressed Blush On Cotton Candy','RM40','home product 2.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Cheeklit Pressed Blush On Cotton Candy',40,'home product 2.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card text-center">
+    <img src="home product 3.png" class="product-image product-fit">
+    <h5>SAFI Hydra Glow Oil-Free Gel Moisturiser</h5>
+    <p>RM38</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('SAFI Hydra Glow Oil-Free Gel Moisturiser','RM38','home product 3.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('SAFI Hydra Glow Oil-Free Gel Moisturiser',38,'home product 3.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card text-center">
+    <img src="home product 4.png" class="product-image product-fit">
+    <h5>AION Superstain Lip Tattoo Ink</h5>
+    <p>RM32</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('AION Superstain Lip Tattoo Ink','RM32','home product 4.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('AION Superstain Lip Tattoo Ink',32,'home product 4.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card text-center">
+    <img src="home product 5.png" class="product-image product-fit">
+    <h5>Glad2Glow Perfect Cover Cushion - 02 Praline</h5>
+    <p>RM27</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Glad2Glow Perfect Cover Cushion - 02 Praline','RM27','home product 5.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Glad2Glow Perfect Cover Cushion - 02 Praline',27,'home product 5.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card text-center">
+    <img src="home product 6.png" class="product-image product-fit">
+    <h5>Dazzle Me Get A Grip Makeup Setting Spray</h5>
+    <p>RM24</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Dazzle Me Get A Grip Makeup Setting Spray','RM24','home product 6.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Dazzle Me Get A Grip Makeup Setting Spray',24,'home product 6.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+</div>
+
+<!-- BRAND -->
+<div class="brand-wrapper">
+
+<button class="arrow left" onclick="scrollBrand(-1)">‹</button>
+
+<div class="brand-strip" id="brandStrip">
+
+<div class="brand-card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.IesfiDKlA5qOuFyKSmVDzAHaJP?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+<div class="brand-overlay">
+<h4>SimplySiti</h4>
+<a href="simplysiti.html">Shop Now</a>
+</div>
+</div>
+
+<div class="brand-card">
+<img src="https://wardah-mainsite.s3-ap-southeast-1.amazonaws.com/medias/articles/medias-2-1650943843.jpeg">
+<div class="brand-overlay">
+<h4>Wardah</h4>
+<a href="wardah.html">Shop Now</a>
+</div>
+</div>
+
+<div class="brand-card">
+<img src="wawa brand.png">
+<div class="brand-overlay">
+<h4>Wawa</h4>
+<a href="wawa.html">Shop Now</a>
+</div>
+</div>
+
+<div class="brand-card">
+<img src="alha alfa brand.png">
+<div class="brand-overlay">
+<h4>AlhaAlfa</h4>
+<a href="alhaalfa.html">Shop Now</a>
+</div>
+</div>
+
+<div class="brand-card">
+<img src="skintific brand.png">
+<div class="brand-overlay">
+<h4>Skintific</h4>
+<a href="skintific.html">Shop Now</a>
+</div>
+</div>
+
+</div>
+
+<button class="arrow right" onclick="scrollBrand(1)">›</button>
+
+</div>
+
+<!-- ================= GRAPH 1 ================= -->
+<div class="container mt-5">
+
+<h2 class="section-title">Analytics Dashboard</h2>
+
+<div class="graph-row">
+
+    <!-- LEFT: PIE -->
+    <div class="graph-box small">
+        <h5>Product Distribution</h5>
+        <canvas id="beautyChart"></canvas>
+    </div>
+
+    <!-- RIGHT: LINE + BAR -->
+    <div class="graph-column">
+
+        <div class="graph-box">
+            <h5>Monthly Sales Trend</h5>
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <div class="graph-box">
+            <h5>Top Selling Products</h5>
+            <canvas id="topProductChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 ISMAÉ Beauty</p>
+</footer>
+
+<button id="topBtn">
+    ↑
+</button>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+const user = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = user
+    ? `cart_${user.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+function showPopup(){
+    let popup = document.getElementById("cartPopup");
+    popup.style.display = "flex";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 1200);
+}
+
+function addToCart(name, price, image) {
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: parseFloat(price.replace('RM','')),
+            qty: 1,
+            image: image
+        });
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+    updateCartBadge();
+
+    showPopup(); // 🔥 ini popup keluar
+}
+
+function updateCartBadge() {
+
+    const user = JSON.parse(localStorage.getItem("userSession"));
+
+    const cartKey = user
+        ? `cart_${user.name}`
+        : "cart_guest";
+
+    let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+    let totalQty = 0;
+
+    cart.forEach(item => totalQty += item.qty);
+
+    document.getElementById("cartCount").innerText = totalQty;
+
+}
+
+function viewCart() {
+    window.location.href = "cart.html";
+}
+
+updateCartBadge();
+
+function buyNow(name, price, image){
+    let cleanPrice = parseFloat(price.toString().replace('RM',''));
+
+    let item = {
+        name: name,
+        price: cleanPrice,
+        qty: 1,
+        image: image
+    };
+
+    localStorage.setItem("checkoutItems", JSON.stringify([item]));
+    window.location.href = "checkout.html";
+}
+
+/* ================= PIE ================= */
+
+new Chart(document.getElementById('beautyChart'), {
+    type: 'pie',
+    data: {
+        labels: ['Makeup', 'Skincare', 'Fragrance'],
+        datasets: [{
+            data: [40, 35, 25],
+            backgroundColor: ['#D7A3B5', '#F1E2E8', '#C8A96A']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+/* ================= LINE ================= */
+new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Sales (RM)',
+            data: [1200, 1500, 1800, 2200, 2600, 3000],
+            borderColor: '#C8A96A',
+            backgroundColor: 'rgba(199,169,106,0.2)',
+            tension: 0.4,
+            fill: true
+        }]
+    }
+});
+
+/* ================= BAR ================= */
+new Chart(document.getElementById('topProductChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Foundation', 'Serum', 'Perfume', 'Lipstick', 'Moisturizer'],
+        datasets: [{
+            label: 'Units Sold',
+            data: [120, 95, 80, 150, 110],
+            backgroundColor: ['#D7A3B5','#C7849B','#C8A96A','#F1E2E8','#53434A']
+        }]
+    }
+});
+
+/* ================= BRAND SCROLL ================= */
+const container = document.getElementById("brandStrip");
+
+function scrollBrand(direction) {
+    container.scrollBy({
+        left: direction * 380,
+        behavior: "smooth"
+    });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- SUCCESS POPUP -->
+<div id="cartPopup" class="cart-popup">
+    <div class="cart-popup-box">
+        <div class="check-icon">✓</div>
+        <h4>Added to Cart!</h4>
+        <p>Item berjaya dimasukkan 🛒</p>
+    </div>
+</div>
+
+<div id="imageModal">
+
+<span>&times;</span>
+
+<img id="modalImage">
+
+</div>
+
+<script>
+
+const modal = document.getElementById("imageModal");
+
+const modalImg = document.getElementById("modalImage");
+
+document.querySelectorAll(".product-image").forEach(img=>{
+
+img.addEventListener("click",function(){
+
+modal.style.display="flex";
+
+modalImg.src=this.src;
+
+});
+
+});
+
+modal.querySelector("span").onclick=function(){
+
+modal.style.display="none";
+
+}
+
+modal.onclick=function(e){
+
+if(e.target===modal){
+
+modal.style.display="none";
+
+}
+
+}
+
+</script>
+
+<script>
+const strip = document.querySelector('.brand-strip');
+const leftBtn = document.querySelector('.arrow.left');
+const rightBtn = document.querySelector('.arrow.right');
+
+function updateArrows() {
+    const maxScroll = strip.scrollWidth - strip.clientWidth;
+
+    // kiri
+    if (strip.scrollLeft > 5) {
+        leftBtn.classList.add('show');
+    } else {
+        leftBtn.classList.remove('show');
+    }
+
+    // kanan
+    if (strip.scrollLeft < maxScroll - 5) {
+        rightBtn.classList.add('show');
+    } else {
+        rightBtn.classList.remove('show');
+    }
+}
+
+// scroll detect
+strip.addEventListener('scroll', updateArrows);
+
+// initial check
+updateArrows();
+
+// click function
+leftBtn.addEventListener('click', () => {
+    strip.scrollBy({ left: -300, behavior: 'smooth' });
+});
+
+rightBtn.addEventListener('click', () => {
+    strip.scrollBy({ left: 300, behavior: 'smooth' });
+});
+
+function logout(){
+
+    document.getElementById("logoutPopup").style.display="flex";
+
+}
+
+function closeLogoutPopup(){
+
+    document.getElementById("logoutPopup").style.display="none";
+
+}
+
+function confirmLogout(){
+
+    localStorage.removeItem("userSession");
+
+    document.querySelector("#logoutPopup .check-icon").innerHTML="✓";
+
+    document.querySelector("#logoutPopup h4").innerHTML="Logged Out!";
+
+    document.querySelector("#logoutPopup p").innerHTML=
+    "See you again at ISMAÉ Beauty 💖";
+
+    document.getElementById("logoutButtons").style.display="none";
+
+    setTimeout(()=>{
+
+        window.location.reload();
+
+    },1200);
+
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 300){
+            topBtn.style.display = "block";
+        }else{
+            topBtn.style.display = "none";
+        }
+
+    });
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+updateCartBadge();
+    const status = document.getElementById("userStatus");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const user = JSON.parse(localStorage.getItem("userSession"));
+
+    if(user && user.name){
+
+        status.innerText = `Hi, ${user.name} 💎`;
+
+        logoutBtn.style.display = "inline-block";
+
+        document.querySelector('a[href="login.html"]').style.display = "none";
+        document.querySelector('a[href="register.html"]').style.display = "none";
+
+    }else{
+
+        status.innerText = "Guest";
+
+        logoutBtn.style.display = "none";
+
+    }
+
+});
+
+</script> 
+
+</body>
+</html>

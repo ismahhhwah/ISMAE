@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="responsive.css">
+
+<style>
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:linear-gradient(
+135deg,
+#FFF8FB,
+#FDF6F8,
+#FCF7F8
+);
+
+    color:#53434A;
+
+    min-height:100vh;
+
+    padding:25px 0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+}
+
+/* BOX */
+.box{
+
+background:white;
+
+padding:35px;
+
+border-radius:25px;
+
+max-width:900px;
+
+width:95%;
+
+border:1px solid #F4D8E3;
+
+box-shadow:0 18px 40px rgba(215,163,181,.25);
+
+max-height:88vh;
+
+overflow-y:auto;
+
+}
+
+h3{
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:42px;
+
+color:#B87A92;
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+h5{
+
+color:#C7849B;
+
+font-weight:bold;
+
+}
+
+.form-select{
+
+border-radius:15px;
+
+border:1px solid #F1D4DF;
+
+padding:12px;
+
+}
+
+.form-select:focus{
+
+border-color:#D7A3B5;
+
+box-shadow:0 0 0 .2rem rgba(215,163,181,.25);
+
+}
+
+.form-control{
+
+border-radius:15px;
+
+padding:12px;
+
+border:1px solid #F1D4DF;
+
+}
+
+.form-control:focus{
+
+border-color:#D7A3B5;
+
+box-shadow:0 0 0 .2rem rgba(215,163,181,.25);
+
+}
+
+.btn-pay{
+
+background:#D7A3B5;
+
+color:white;
+
+border:none;
+
+padding:12px 28px;
+
+border-radius:15px;
+
+font-weight:600;
+
+transition:.3s;
+
+width:100%;
+
+}
+
+.btn-pay:hover{
+
+background:#C7849B;
+
+transform:translateY(-3px);
+
+}
+
+#tacSection{
+    margin-top:20px;
+}
+
+/* ================= TOAST ================= */
+#toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#D7A3B5;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:10px;
+    display:none;
+    z-index:9999;
+    font-size:14px;
+}
+
+/* ================= MODAL TAC ================= */
+#modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#modalContent{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    border:1px solid #F4D8E3;
+    box-shadow:0 15px 35px rgba(215,163,181,.2);
+    text-align:center;
+    width:300px;
+    animation:pop 0.2s ease;
+}
+
+.logo{
+
+font-family:"Brush Script MT",cursive;
+
+font-size:42px;
+
+color:#C7849B;
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+.qty-btn{
+
+width:34px;
+
+height:34px;
+
+border:none;
+
+border-radius:50%;
+
+background:#F7E4EB;
+
+color:#C7849B;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.qty-btn:hover{
+
+background:#D7A3B5;
+
+color:white;
+
+}
+
+.bank-title{
+
+font-weight:600;
+
+color:#8A6C78;
+
+margin-bottom:10px;
+
+display:block;
+
+}
+
+.checkout-sub{
+
+text-align:center;
+
+color:#A68A95;
+
+margin-top:-12px;
+
+margin-bottom:30px;
+
+font-size:15px;
+
+}
+
+hr{
+
+border-top:1px solid #F1E2E8;
+
+opacity:1;
+
+}
+
+@keyframes pop{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- MODAL -->
+<div id="modal">
+    <div id="modalContent">
+        <h5 id="modalText">Loading...</h5>
+    </div>
+</div>
+
+<div class="box">
+
+    <div class="logo">
+ISMAÉ
+</div>
+
+<h3>
+Secure Checkout
+</h3>
+
+<p class="checkout-sub">
+Complete your payment safely ✨
+</p>
+
+<hr>
+
+<div id="productList"></div>
+
+<h5 class="mt-3">
+Total: RM<span id="total">0.00</span>
+</h5>
+
+<hr>
+
+<label class="bank-title">
+Choose Your Bank
+</label>
+<select id="bank" class="form-select">
+<option>Maybank</option>
+<option>Bank Islam</option>
+<option>CIMB</option>
+<option>RHB</option>
+</select>
+
+<br>
+
+<button class="btn-pay" onclick="sendTAC()">
+Send TAC
+</button>
+
+<div id="tacSection" style="display:none;">
+
+<hr>
+
+<h5 id="message"></h5>
+
+<input id="userTac" class="form-control" placeholder="Enter TAC">
+
+<br>
+
+<button class="btn-pay" onclick="verifyTAC()">
+Confirm Payment
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let items = JSON.parse(localStorage.getItem("checkoutItems")) || [];
+let user = JSON.parse(localStorage.getItem("userSession")) || {};
+let isMember = user.type === "member";
+
+function renderCheckout(){
+
+    if (!items || items.length === 0) {
+    document.getElementById("productList").innerHTML =
+        "<p style='text-align:center;color:red;'>Cart kosong 🛒</p>";
+
+    document.getElementById("total").innerText = "0.00";
+    return;
+} 
+    let box = document.getElementById("productList");
+    box.innerHTML = "";
+
+    let total = 0;
+
+    items.forEach((item, index) => {
+
+        let itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        box.innerHTML += `
+       <div style="
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+border:1px solid #F4D8E3;
+
+padding:15px;
+
+border-radius:18px;
+
+margin-bottom:14px;
+
+background:#FFF8FB;
+
+">
+
+           <img src="${item.image}" style="
+
+width:75px;
+height:75px;
+
+object-fit:contain;
+
+background:white;
+
+padding:8px;
+
+border-radius:18px;
+
+box-shadow:0 6px 15px rgba(0,0,0,.08);
+
+">
+
+            <div style="
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+">
+                <h6 style="
+font-size:18px;
+font-weight:600;
+line-height:1.2;
+margin-bottom:6px;
+">
+
+${item.name}
+
+</h6>
+
+<small>
+
+Shade :
+${item.shade || "-"}
+
+</small>
+
+<br>
+
+<small>
+
+RM ${item.price}
+
+</small>
+
+                <div style="
+display:flex;
+gap:8px;
+align-items:center;
+margin-top:10px;
+">
+                    <button class="qty-btn" onclick="minus(${index})">−</button>
+                    <span>${item.qty}</span>
+                    <button class="qty-btn" onclick="plus(${index})">+</button>
+                </div>
+            </div>
+
+            <div style="
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+justify-content:center;
+gap:15px;
+min-width:70px;
+">
+                <strong>RM ${itemTotal}</strong><br>
+
+                <button onclick="removeItem(${index})"
+                    style="border:none;background:none;font-size:18px;cursor:pointer;">
+                    🗑
+                </button>
+            </div>
+
+        </div>
+        `;
+    });
+
+    let finalTotal = total;
+
+if(isMember){
+    finalTotal = total * 0.95;
+}
+
+document.getElementById("total").innerText = finalTotal.toFixed(2);
+}
+
+function plus(i){
+    items[i].qty++;
+    save();
+}
+
+function minus(i){
+    if(items[i].qty > 1){
+        items[i].qty--;
+    }
+    save();
+}
+
+function removeItem(i){
+    items.splice(i,1);
+    save();
+}
+
+function save(){
+    localStorage.setItem("checkoutItems", JSON.stringify(items));
+    renderCheckout();
+}
+
+renderCheckout();
+
+let generatedTac = "";
+
+/* TOAST */
+function showToast(msg){
+    let toast = document.getElementById("toast");
+    toast.innerText = msg;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2000);
+}
+
+/* MODAL */
+function showModal(msg){
+    let modal = document.getElementById("modal");
+    let text = document.getElementById("modalText");
+
+    text.innerHTML = msg;
+    modal.style.display = "flex";
+
+    setTimeout(() => {
+        modal.style.display = "none";
+    }, 2000);
+}
+
+/* SEND TAC */
+function sendTAC(){
+
+    let bank = document.getElementById("bank").value;
+
+    document.getElementById("tacSection").style.display = "block";
+
+    document.getElementById("message").innerHTML =
+    "⏳ Connecting to " + bank + "...";
+
+    showModal("Connecting to " + bank + "...");
+
+    setTimeout(() => {
+
+        generatedTac =
+        Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById("message").innerHTML =
+        "📩 TAC sent<br><b>" + generatedTac + "</b>";
+
+        showToast("TAC Sent");
+        showModal("📩 TAC Sent");
+
+    }, 2000);
+}
+
+/* VERIFY TAC */
+function verifyTAC(){
+
+    let input = document.getElementById("userTac").value;
+
+    // 🚨 FIX IMPORTANT
+    if (!items || items.length === 0) {
+        showModal("🛑 Cart kosong. Sila tambah produk dulu.");
+        return;
+    }
+
+if(input == generatedTac){
+
+    showModal("✅ Payment Successful");
+
+    // Cari cart ikut user yang login
+    const user = JSON.parse(localStorage.getItem("userSession"));
+
+    const cartKey = user
+        ? `cart_${user.name}`
+        : "cart_guest";
+
+    // Kosongkan cart selepas berjaya bayar
+    let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+cart = cart.filter(cartItem => {
+
+    return !items.some(checkoutItem =>
+
+        checkoutItem.name === cartItem.name
+
+    );
+
+});
+
+localStorage.setItem(cartKey, JSON.stringify(cart));
+
+    setTimeout(() => {
+        window.location.href = "receipt.html";
+    }, 1500);
+
+}
+    
+    else {
+        showModal("❌ Wrong TAC");
+    }
+}
+</script>
+
+</body>
+</html>

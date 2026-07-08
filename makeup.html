@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISMAÉ Beauty</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a class="navbar-brand">ISMAÉ</a>
+
+    <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item dropdown-custom active-page">
+
+    <a class="nav-link" href="makeup.html">
+        Makeup
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+            <h5>Face</h5>
+
+            <a href="#foundation">Foundation</a>
+            <a href="#blusher">Blusher</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Eyes</h5>
+
+            <a href="#eyebrow">Eyebrow</a>
+            <a href="#mascara">Mascara</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Lips</h5>
+
+            <a href="#lipstick">Lipstick</a>
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="skincare.html">
+        Skincare
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Basic Care</h5>
+
+            <a href="skincare.html#cleanser">Cleanser</a>
+            <a href="skincare.html#toner">Toner</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Treatment</h5>
+
+            <a href="skincare.html#serum">Serum</a>
+            <a href="skincare.html#moisturiser">Moisturiser</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Protection</h5>
+
+            <a href="skincare.html#sunscreen">Sunscreen</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="fragrance.html">
+        Fragrance
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Her Collection</h5>
+
+            <a href="fragrance.html#Her Collection 🌸">Floral & Sweet</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>His Collection</h5>
+
+            <a href="fragrance.html#His Collection 🖤">Fresh & Woody</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Shared Collection</h5>
+
+            <a href="fragrance.html#Shared Collection 🌿">Clean & Unisex</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Guide</a></li>
+    </ul>
+
+    <div class="d-flex align-items-center ms-auto gap-2">
+
+        <span id="userStatus" class="me-2"></span>
+
+        <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+        <a href="register.html" class="btn btn-pink btn-sm">Register</a>
+
+        <button class="btn btn-dark btn-sm" onclick="viewCart()">
+            Cart 🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="logoutBtn"
+            class="btn btn-outline-dark btn-sm"
+            onclick="logout()"
+            style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- LOGOUT POPUP -->
+<div id="logoutPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">💖</div>
+
+        <h4>Logout?</h4>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div id="logoutButtons">
+
+            <button class="btn btn-outline-dark"
+            onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button class="btn btn-pink"
+            onclick="confirmLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<div class="beauty-quote">
+    <p class="quote-text">
+        Your Beauty<br>
+        Your Rules
+    </p>
+
+    <span class="quote-line"></span>
+
+    <p class="quote-sub">
+        Discover your signature glow with ISMAÉ Beauty ✨
+    </p>
+</div>
+
+<div class="foundation-banner">
+    <img src="foundation banner.png" alt="ISMAE Foundation Collection">
+</div>
+
+</div>
+<!-- PRODUCTS -->
+<div class="container mt-5">
+
+<h2 id="foundation" class="section-title">
+    Foundations
+</h2>
+
+<div class="product-wrapper">
+
+<button class="product-arrow left"
+onclick="scrollProducts('foundationRow',-1)">❮</button>
+
+<div class="product-grid-scroll" id="foundationRow">
+
+<!-- PRODUCT 1 -->
+<div class="card text-center">
+    <img src="makeup foundation product 1.png">
+    <h5>Hanasui Serum Cushion</h5>
+    <p>RM29</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Hanasui Serum Cushion','RM29','makeup foundation product 1.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Hanasui Serum Cushion',29,'makeup foundation product 1.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card text-center">
+    <img src="makeup foundation product 2.png">
+    <h5>NOUTRIWEAR+ Perfect Cover Liquid Foundation</h5>
+    <p>RM31</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('NOUTRIWEAR+ Perfect Cover Liquid Foundation','RM31','makeup foundation product 2.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('NOUTRIWEAR+ Perfect Cover Liquid Foundation',31,'makeup foundation product 2.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card text-center">
+    <img src="makeup foundation product 3.png">
+    <h5>Emina Bare With Me Mineral Cushion</h5>
+    <p>RM27</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Emina Bare With Me Mineral Cushion','RM27','makeup foundation product 3.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Emina Bare With Me Mineral Cushion',27,'makeup foundation product 3.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card text-center">
+    <img src="makeup foundation product 4.png">
+    <h5>Silkygirl Skin Perfect Liquid Foundation</h5>
+    <p>RM29</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Silkygirl Skin Perfect Liquid Foundation','RM29','makeup foundation product 4.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Silkygirl Skin Perfect Liquid Foundation',29,'makeup foundation product 4.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card text-center">
+    <img src="makeup foundation product 5.jpg">
+    <h5>NITA Cosmetics HD Foundation</h5>
+    <p>RM42</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('NITA Cosmetics HD Foundation','RM42','makeup foundation product 5.jpg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('NITA Cosmetics HD Foundation',42,'makeup foundation product 5.jpg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card text-center">
+    <img src="makeup foundation product 6.png">
+    <h5>IN2IT Soft Matte Fluid Foundation</h5>
+    <p>RM22</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('IN2IT Soft Matte Fluid Foundation','RM22','makeup foundation product 6.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('IN2IT Soft Matte Fluid Foundation',22,'makeup foundation product 6.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+</div>
+
+<button class="product-arrow right"
+onclick="scrollProducts('foundationRow',1)">❯</button>
+
+</div>
+
+<div class="eyebrow-banner">
+    <img src="eyebrow banner.png" alt="ISMAE Eyebrow Collection">
+</div>
+
+</div>
+<!-- PRODUCTS -->
+<div class="container mt-5">
+
+<h2 id="eyebrow" class="section-title">
+    Eyebrows
+</h2>
+
+<div class="product-wrapper">
+
+<button class="product-arrow left"
+onclick="scrollProducts('eyebrowRow',-1)">❮</button>
+
+<div class="product-grid-scroll" id="eyebrowRow">
+
+<!-- PRODUCT 1 -->
+<div class="card text-center">
+    <img src="makeup eyebrow product 1.png">
+    <h5>Maybelline Fashion Brow Ultra Fluffy</h5>
+    <p>RM22</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Maybelline Fashion Brow Ultra Fluffy','RM22','makeup eyebrow product 1.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Maybelline Fashion Brow Ultra Fluffy',22,'makeup eyebrow product 1.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card text-center">
+    <img src="makeup eyebrow product 2.png">
+    <h5>Cathy Doll Skinny Soft Auto Brow Pencil</h5>
+    <p>RM19</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Cathy Doll Skinny Soft Auto Brow Pencil','RM19','makeup eyebrow product 2.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Cathy Doll Skinny Soft Auto Brow Pencil',19,'makeup eyebrow product 2.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card text-center">
+    <img src="makeup eyebrow product 3.png">
+    <h5>Focallure Auto Brow Pencil</h5>
+    <p>RM15</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Focallure Auto Brow Pencil','RM15','makeup eyebrow product 3.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Focallure Auto Brow Pencil',15,'makeup eyebrow product 3.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card text-center">
+    <img src="makeup eyebrow product 4.png">
+    <h5>Pinkflash Lasting Brow Pencil</h5>
+    <p>RM8</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Pinkflash Lasting Brow Pencil','RM8','makeup eyebrow product 4.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Pinkflash Lasting Brow Pencil',8,'makeup eyebrow product 4.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card text-center">
+    <img src="makeup eyebrow product 5.png">
+    <h5>Rosé All Day Brow Fix Pencil</h5>
+    <p>RM39</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Rosé All Day Brow Fix Pencil','RM39','makeup eyebrow product 5.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Rosé All Day Brow Fix Pencil',39,'makeup eyebrow product 5.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card text-center">
+    <img src="makeup eyebrow product 6.png" class="product-img">
+    <h5>Breena Beauty Easy Brow Pencil</h5>
+    <p>RM25</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Breena Beauty Easy Brow Pencil','RM25','makeup eyebrow product 6.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Breena Beauty Easy Brow Pencil',25,'makeup eyebrow product 6.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+</div>
+
+<button class="product-arrow right"
+onclick="scrollProducts('eyebrowRow',1)">❯</button>
+
+</div>
+
+<div class="mascara-banner">
+    <img src="mascara banner.png" alt="ISMAE" Foundation Collection">
+</div>
+
+</div>
+<!-- PRODUCTS -->
+<div class="container mt-5">
+
+<h2 id="mascara" class="section-title">
+    Mascara
+</h2>
+
+<div class="product-wrapper">
+
+<button class="product-arrow left"
+onclick="scrollProducts('mascaraRow',-1)">❮</button>
+
+<div class="product-grid-scroll" id="mascaraRow">
+
+<!-- PRODUCT 1 -->
+<div class="card text-center">
+    <img src="makeup mascara product 1.avif">
+    <h5>Bloop Lash Lift Mascara</h5>
+    <p>RM29</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Bloop Lash Lift Mascara','RM29','makeup mascara product 1.avif')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Bloop Lash Lift Mascara',29,'makeup mascara product 1.avif')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card text-center">
+    <img src="makeup mascara product 2.png">
+    <h5>Mad For Makeup Lift & Length Mascara</h5>
+    <p>RM39</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Mad For Makeup Lift & Length Mascara','RM39','makeup mascara product 2.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Mad For Makeup Lift & Length Mascara',39,'makeup mascara product 2.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card text-center">
+    <img src="makeup mascara product 3.png">
+    <h5>Elianto Precision Curl Mascara</h5>
+    <p>RM24</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Elianto Precision Curl Mascara','RM24','makeup mascara product 3.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Elianto Precision Curl Mascara',24,'makeup mascara product 3.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card text-center">
+    <img src="makeup mascara product 4.jpeg" class="product-img">
+    <h5>Velvet Vanity Extreme Volume Mascara</h5>
+    <p>RM45</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Velvet Vanity Extreme Volume Mascara','RM45','makeup mascara product 4.jpeg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Velvet Vanity Extreme Volume Mascara',45,'makeup mascara product 4.jpeg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card text-center">
+    <img src="makeup mascara product 5.webp" class="product-img">
+    <h5>Breena Beauty Lash Lift Mascara</h5>
+    <p>RM35</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Breena Beauty Lash Lift Mascara','RM35','makeup mascara product 5.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Breena Beauty Lash Lift Mascara',35,'makeup mascara product 5.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card text-center">
+    <img src="makeup mascara product 6.jpg" class="product-img">
+    <h5>MIZZU Perfect Wear Mascara</h5>
+    <p>RM28</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('MIZZU Perfect Wear Mascara','RM28','makeup mascara product 6.jpg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('MIZZU Perfect Wear Mascara',28,'makeup mascara product 6.jpg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+</div>
+
+<button class="product-arrow right"
+onclick="scrollProducts('mascaraRow',1)">❯</button>
+
+</div>
+
+<div class="blusher-banner">
+    <img src="blusher banner.png" alt="ISMAE" Foundation Collection">
+</div>
+
+</div>
+<!-- PRODUCTS -->
+<div class="container mt-5">
+
+<h2 id="blusher" class="section-title">
+    Blusher
+</h2>
+
+<div class="product-wrapper">
+
+<button class="product-arrow left"
+onclick="scrollProducts('blusherRow',-1)">❮</button>
+
+<div class="product-grid-scroll" id="blusherRow">
+
+<!-- PRODUCT 1 -->
+<div class="card text-center">
+    <img src="makeup blusher product 1.png">
+    <h5>Bloop Beauty Cloud Blush</h5>
+    <p>RM29</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Bloop Beauty Cloud Blush','RM29','makeup blusher product 1.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Bloop Beauty Cloud Blush',29,'makeup blusher product 1.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card text-center">
+    <img src="makeup blusher product 2.jpeg">
+    <h5>Mad For Makeup Soft Flush Cream Blush</h5>
+    <p>RM42</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Mad For Makeup Soft Flush Cream Blush','RM42','makeup blusher product 2.jpeg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Mad For Makeup Soft Flush Cream Blush',42,'makeup blusher product 2.jpeg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card text-center">
+    <img src="makeup blusher product 3.webp">
+    <h5>Velvet Vanity Dream Blush</h5>
+    <p>RM39</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Velvet Vanity Dream Blush','RM39','makeup blusher product 3.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Velvet Vanity Dream Blush',39,'makeup blusher product 3.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card text-center">
+    <img src="makeup blusher product 4.webp">
+    <h5>Baked Blusher</h5>
+    <p>RM22</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Baked Blusher','RM22','makeup blusher product 4.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Baked Blusher',22,'makeup blusher product 4.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card text-center">
+    <img src="makeup blusher product 5.jpg">
+    <h5>Breena Beauty Cheeky Glow Blush</h5>
+    <p>RM35</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Breena Beauty Cheeky Glow Blush','RM35','makeup blusher product 5.jpg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Breena Beauty Cheeky Glow Blush',35,'makeup blusher product 5.jpg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card text-center">
+    <img src="makeup blusher product 6.webp" class="product-img">
+    <h5>MIZZU Blush Me Up</h5>
+    <p>RM26</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('MIZZU Blush Me Up','RM26','makeup blusher product 6.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('MIZZU Blush Me Up',26,'makeup blusher product 6')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+</div>
+
+<button class="product-arrow right"
+onclick="scrollProducts('blusherRow',1)">❯</button>
+
+</div>
+
+<div class="lipstick-banner">
+    <img src="lipstick banner.png" alt="ISMAE" Foundation Collection">
+</div>
+
+</div>
+<!-- PRODUCTS -->
+<div class="container mt-5">
+
+<h2 id="lipstick" class="section-title">
+    Lipsticks
+</h2>
+
+<div class="product-wrapper">
+
+<button class="product-arrow left"
+onclick="scrollProducts('lipstickRow',-1)">❮</button>
+
+<div class="product-grid-scroll" id="lipstickRow">
+
+<!-- PRODUCT 1 -->
+<div class="card text-center">
+    <img src="makeup lipstick product 1.webp">
+    <h5>Velvet Matte Lipstick</h5>
+    <p>RM39</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Velvet Matte Lipstick','RM39','makeup lipstick product 1.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Velvet Matte Lipstick',39,'makeup lipstick product 1.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card text-center">
+    <img src="makeup lipstick product 2.png">
+    <h5>Breena Beauty Matte Lip Cream</h5>
+    <p>RM35</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Breena Beauty Matte Lip Cream','RM35','makeup lipstick product 2.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Breena Beauty Matte Lip Cream',35,'makeup lipstick product 2.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card text-center">
+    <img src="makeup lipstick product 3.png">
+    <h5>MIZZU Valipcious Velvet Matte</h5>
+    <p>RM28</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('MIZZU Valipcious Velvet Matte','RM28','makeup lipstick product 3.png')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('MIZZU Valipcious Velvet Matte',28,'makeup lipstick product 3.png')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card text-center">
+    <img src="makeup lipstick product 4.jpg">
+    <h5>Bloop Beauty Cloud Lip Tint</h5>
+    <p>RM29</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Bloop Beauty Cloud Lip Tint','RM29','makeup lipstick product 4.jpg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Bloop Beauty Cloud Lip Tint',29,'makeup lipstick product 4.jpg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card text-center">
+    <img src="makeup lipstick product 5.webp" class="product-img">
+    <h5>Elianto Moisture Matte Lipstick</h5>
+    <p>RM24</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Elianto Moisture Matte Lipstick','RM24','makeup lipstick product 5.webp')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Elianto Moisture Matte Lipstick',24,'makeup lipstick product 5.webp')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card text-center">
+    <img src="makeup lipstick product 6.jpg" class="product-img">
+    <h5>Mad For Makeup Juicy Lip Velvet</h5>
+    <p>RM42</p>
+
+    <button class="btn btn-dark w-100 mb-2"
+    onclick="addToCart('Mad For Makeup Juicy Lip Velvet','RM42','makeup lipstick product 6.jpg')">
+    🛒 Add to Cart
+    </button>
+
+    <button class="btn btn-pink w-100"
+    onclick="buyNow('Mad For Makeup Juicy Lip Velvet',42,'makeup lipstick product 6.jpg')">
+    ⚡ Buy Now
+    </button>
+</div>
+
+</div>
+
+<button class="product-arrow right"
+onclick="scrollProducts('lipstickRow',1)">❯</button>
+
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="cartPopup" class="cart-popup">
+    <div class="cart-popup-box">
+        <div class="check-icon">✓</div>
+        <h4>Added to Cart!</h4>
+        <p>Item berjaya dimasukkan 🛒</p>
+    </div>
+</div>
+
+<footer class="text-center mt-5">
+<p>© 2026 ISMAÉ Beauty</p>
+</footer>
+
+<button id="topBtn">
+    ↑
+</button>
+<script>
+
+const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = currentUser
+    ? `cart_${currentUser.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+function addToCart(name, price, image) {
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: parseFloat(price.replace('RM','')),
+            qty: 1,
+            image: image
+        });
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+    updateCartBadge();
+    showPopup();
+}
+
+function updateCartBadge(){
+
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+    const cartKey = currentUser
+        ? `cart_${currentUser.name}`
+        : "cart_guest";
+
+    let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+    document.getElementById("cartCount").innerText =
+    cart.reduce((total,item)=>total+item.qty,0);
+
+}
+
+function viewCart() {
+    window.location.href = "cart.html";
+}
+
+function buyNow(name, price, image){
+    let cleanPrice = parseFloat(price.toString().replace('RM',''));
+
+    let item = {
+        name: name,
+        price: cleanPrice,
+        qty: 1,
+        image: image
+    };
+
+    localStorage.setItem("checkoutItems", JSON.stringify([item]));
+    window.location.href = "checkout.html";
+}
+
+function showPopup(message = null){
+
+    let popup = document.getElementById("cartPopup");
+
+    if(message){
+
+        popup.querySelector("h4").innerText = message;
+        popup.querySelector("p").style.display = "none";
+
+    }else{
+
+        popup.querySelector("h4").innerText = "Added to Cart!";
+        popup.querySelector("p").style.display = "block";
+
+    }
+
+    popup.style.display="flex";
+
+    setTimeout(()=>{
+
+        popup.style.display="none";
+
+    },1200);
+
+}
+
+updateCartBadge();
+
+/* LOGIN STATUS */
+window.addEventListener("DOMContentLoaded", () => {
+    const status = document.getElementById("userStatus");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+    if (currentUser && currentUser.name) {
+        status.innerText = `Hi, ${currentUser.name} 💎`;
+        logoutBtn.style.display = "inline-block";
+
+        document.querySelector('a[href="login.html"]').style.display = "none";
+        document.querySelector('a[href="register.html"]').style.display = "none";
+}else{
+
+    status.innerText = "Guest";
+
+    logoutBtn.style.display = "none";
+
+    document.querySelector('a[href="login.html"]').style.display = "inline-block";
+    document.querySelector('a[href="register.html"]').style.display = "inline-block";
+
+}
+
+});   // <-- tutup DOMContentLoaded
+
+function logout(){
+
+    document.getElementById("logoutPopup").style.display="flex";
+
+}
+
+function closeLogoutPopup(){
+
+    document.getElementById("logoutPopup").style.display="none";
+
+}
+
+function confirmLogout(){
+
+    localStorage.removeItem("userSession");
+
+    document.querySelector("#logoutPopup .check-icon").innerHTML="✓";
+
+    document.querySelector("#logoutPopup h4").innerHTML="Logged Out!";
+
+    document.querySelector("#logoutPopup p").innerHTML=
+    "See you again at ISMAÉ Beauty 💖";
+
+    document.getElementById("logoutButtons").style.display="none";
+
+    setTimeout(()=>{
+document.getElementById("logoutButtons").style.display="flex";
+        window.location.reload();
+
+    },1200);
+
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 300){
+            topBtn.style.display = "block";
+        }else{
+            topBtn.style.display = "none";
+        }
+
+    });
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+function scrollProducts(id,direction){
+
+    const container =
+    document.getElementById(id);
+
+    container.scrollBy({
+        left:300 * direction,
+        behavior:'smooth'
+    });
+
+    setTimeout(() => {
+        updateArrows(id);
+    },300);
+
+}
+
+function updateArrows(id){
+
+    const container =
+    document.getElementById(id);
+
+    const wrapper =
+    container.parentElement;
+
+    const leftBtn =
+    wrapper.querySelector('.left');
+
+    const rightBtn =
+    wrapper.querySelector('.right');
+
+    const maxScroll =
+    container.scrollWidth -
+    container.clientWidth;
+
+    leftBtn.classList.remove('show');
+    rightBtn.classList.remove('show');
+
+    if(container.scrollLeft > 10){
+        leftBtn.classList.add('show');
+    }
+
+    if(container.scrollLeft < maxScroll - 10){
+        rightBtn.classList.add('show');
+    }
+
+}
+
+window.addEventListener("load",()=>{
+
+    updateArrows("foundationRow");
+
+    const container =
+    document.getElementById("foundationRow");
+
+    container.addEventListener("scroll",()=>{
+        updateArrows("foundationRow");
+    });
+
+});
+
+updateArrows("eyebrowRow");
+
+const eyebrowContainer =
+document.getElementById("eyebrowRow");
+
+eyebrowContainer.addEventListener("scroll",()=>{
+    updateArrows("eyebrowRow");
+});
+
+updateArrows("mascaraRow");
+
+document.getElementById("mascaraRow")
+.addEventListener("scroll",()=>{
+    updateArrows("mascaraRow");
+});
+
+updateArrows("blusherRow");
+
+document.getElementById("blusherRow")
+.addEventListener("scroll",()=>{
+    updateArrows("blusherRow");
+});
+
+updateArrows("lipstickRow");
+
+document.getElementById("lipstickRow")
+.addEventListener("scroll",()=>{
+    updateArrows("lipstickRow");
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- IMAGE POPUP -->
+<div id="imageModal" class="image-modal">
+
+    <span class="close-image">&times;</span>
+
+    <img id="popupImage" class="popup-image">
+
+</div>
+
+<div id="imageModal" class="image-modal">
+
+    <span class="close-image">&times;</span>
+
+    <img id="popupImage" class="popup-image">
+
+</div>
+
+<script>
+
+const imageModal = document.getElementById("imageModal");
+const popupImage = document.getElementById("popupImage");
+const closeImage = document.querySelector(".close-image");
+
+document.querySelectorAll(".product-grid-scroll .card img").forEach(img=>{
+
+    img.addEventListener("click",function(){
+
+        imageModal.style.display="flex";
+        popupImage.src=this.src;
+
+    });
+
+});
+
+closeImage.onclick=function(){
+
+    imageModal.style.display="none";
+
+};
+
+imageModal.onclick=function(e){
+
+    if(e.target===imageModal){
+
+        imageModal.style.display="none";
+
+    }
+
+};
+
+</script>
+
+</body>
+</body>
+</html>

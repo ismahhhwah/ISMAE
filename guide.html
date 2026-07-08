@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISMAÉ Beauty</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+    <a class="navbar-brand">ISMAÉ</a>
+
+    <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="makeup.html">
+        Makeup
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+            <h5>Face</h5>
+
+            <a href="#foundation">Foundation</a>
+            <a href="#blusher">Blusher</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Eyes</h5>
+
+            <a href="#eyebrow">Eyebrow</a>
+            <a href="#mascara">Mascara</a>
+        </div>
+
+        <div class="menu-column">
+            <h5>Lips</h5>
+
+            <a href="#lipstick">Lipstick</a>
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="skincare.html">
+        Skincare
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Basic Care</h5>
+
+            <a href="skincare.html#cleanser">Cleanser</a>
+            <a href="skincare.html#toner">Toner</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Treatment</h5>
+
+            <a href="skincare.html#serum">Serum</a>
+            <a href="skincare.html#moisturiser">Moisturiser</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Protection</h5>
+
+            <a href="skincare.html#sunscreen">Sunscreen</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item dropdown-custom">
+
+    <a class="nav-link" href="fragrance.html">
+        Fragrance
+    </a>
+
+    <div class="mega-menu">
+
+        <div class="menu-column">
+
+            <h5>Her Collection</h5>
+
+            <a href="fragrance.html#Her Collection 🌸">Floral & Sweet</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>His Collection</h5>
+
+            <a href="fragrance.html#His Collection 🖤">Fresh & Woody</a>
+
+        </div>
+
+        <div class="menu-column">
+
+            <h5>Shared Collection</h5>
+
+            <a href="fragrance.html#Shared Collection 🌿">Clean & Unisex</a>
+
+        </div>
+
+    </div>
+
+</li>
+        <li class="nav-item active-page">
+    <a class="nav-link" href="guide.html">Guide</a>
+</li>
+    </ul>
+
+    <div class="d-flex align-items-center ms-auto gap-2">
+
+        <span id="userStatus" class="me-2"></span>
+
+        <a href="login.html" class="btn btn-outline-dark btn-sm">Login</a>
+        <a href="register.html" class="btn btn-pink btn-sm">Register</a>
+
+        <button class="btn btn-dark btn-sm" onclick="viewCart()">
+            Cart 🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="logoutBtn"
+            class="btn btn-outline-dark btn-sm"
+            onclick="logout()"
+            style="display:none;">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+</nav>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<div class="beauty-quote">
+    <p class="quote-text">
+        Beauty Starts<br>
+        With Knowledge
+    </p>
+
+    <span class="quote-line"></span>
+
+    <p class="quote-sub">
+        Learn Makeup & Skincare Step By Step ✨
+    </p>
+</div>
+
+<div class="category-nav">
+
+    <a href="#makeupguide">
+        Makeup Guide
+    </a>
+
+    <a href="#skincareguide">
+        Skincare Guide
+    </a>
+
+    <a href="#beautytips">
+        Beauty Tips
+    </a>
+
+</div>
+
+<h2 id="makeupguide" class="section-title">
+    Makeup Guide
+</h2>
+
+<div class="guide-step">
+
+    <div class="guide-image">
+        <img src="foundation guide.png" alt="Foundation">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">01</div>
+
+        <h3>Foundation</h3>
+        <h6 class="guide-subtitle">
+Perfect Base ✨
+</h6>
+
+        <p>
+            Apply foundation evenly using a sponge or brush to create a smooth and flawless base before applying other makeup products.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step reverse">
+
+    <div class="guide-image">
+        <img src="eyebrow guide.png" alt="Eyebrow">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">02</div>
+
+        <h3>Eyebrow</h3>
+         <h6 class="guide-subtitle">
+Frame Your Face 🤎
+</h6>
+
+        <p>
+            Fill your brows with light strokes following your natural brow shape for a neat and defined appearance.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step">
+
+    <div class="guide-image">
+        <img src="mascara guide.png" alt="Mascara">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">03</div>
+
+        <h3>Mascara</h3>
+        <h6 class="guide-subtitle">
+Lift Every Lash 👁️
+</h6>
+
+        <p>
+            Apply mascara from root to the tip of your lashes to make them look longer, fuller, and more defined.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step reverse">
+
+    <div class="guide-image">
+        <img src="blusher guide.png" alt="Blusher">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">04</div>
+
+        <h3>Blusher</h3>
+        <h6 class="guide-subtitle">
+Healthy Glow 🌸
+</h6>
+
+        <p>
+            Smile and apply blusher on the apples of your cheeks, then blend gently for a healthy and natural flush.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step">
+
+    <div class="guide-image">
+        <img src="lipstick guide.png" alt="Lipstick">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">05</div>
+
+        <h3>Lipstick</h3>
+             <h6 class="guide-subtitle">
+Finish With Color 💄
+</h6>
+
+        <p>
+Finish your look with your favourite lipstick shade for a more polished and confident you.
+</p>
+
+</div>
+
+</div>
+
+<h2 id="skincareguide" class="section-title">
+    Skincare Guide
+</h2>
+
+<div class="guide-step">
+
+    <div class="guide-image">
+        <img src="cleanser guide.png" alt="Cleanser">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">01</div>
+
+        <h3>Cleanser</h3>
+
+        <h6 class="guide-subtitle">
+            Fresh Start 🫧
+        </h6>
+
+        <p>
+            Begin your skincare routine by cleansing your face to remove dirt, excess oil, and makeup, leaving your skin fresh and ready for the next steps.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step reverse">
+
+    <div class="guide-image">
+        <img src="toner guide.png" alt="Toner">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">02</div>
+
+        <h3>Toner</h3>
+
+        <h6 class="guide-subtitle">
+            Balance & Refresh 💧
+        </h6>
+
+        <p>
+            Apply toner to hydrate your skin, balance its pH level, and prepare it for better absorption of skincare products.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step">
+
+    <div class="guide-image">
+        <img src="serum guide.png" alt="Serum">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">03</div>
+
+        <h3>Serum</h3>
+
+        <h6 class="guide-subtitle">
+            Target Your Skin ✨
+        </h6>
+
+        <p>
+            Gently apply serum to deliver concentrated ingredients that help brighten, hydrate, or improve your skin concerns.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step reverse">
+
+    <div class="guide-image">
+        <img src="moisturiser guide.png" alt="Moisturiser">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">04</div>
+
+        <h3>Moisturiser</h3>
+
+        <h6 class="guide-subtitle">
+            Lock In Moisture 🌿
+        </h6>
+
+        <p>
+            Moisturise your skin to strengthen the skin barrier and keep it soft, smooth, and hydrated throughout the day.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="guide-step">
+
+    <div class="guide-image">
+        <img src="sunscreen guide.png" alt="Sunscreen">
+    </div>
+
+    <div class="guide-content">
+
+        <div class="step-number">05</div>
+
+        <h3>Sunscreen</h3>
+
+        <h6 class="guide-subtitle">
+            Protect Every Day ☀️
+        </h6>
+
+        <p>
+            Finish your morning skincare routine with sunscreen to protect your skin from harmful UV rays and prevent premature aging.
+        </p>
+
+    </div>
+
+</div>
+
+<h2 id="beautytips" class="section-title">
+    Beauty Tips
+</h2>
+
+<div class="tips-grid">
+
+    <div class="tip-card">
+
+        <div class="tip-icon">🧼</div>
+
+        <h4>Clean Your Brushes</h4>
+
+        <p>
+            Wash your makeup brushes weekly to remove bacteria and keep your skin healthy.
+        </p>
+
+    </div>
+
+    <div class="tip-card">
+
+        <div class="tip-icon">💧</div>
+
+        <h4>Stay Hydrated</h4>
+
+        <p>
+            Drink enough water every day to maintain healthy and glowing skin.
+        </p>
+
+    </div>
+
+    <div class="tip-card">
+
+        <div class="tip-icon">☀️</div>
+
+        <h4>Wear Sunscreen</h4>
+
+        <p>
+            Apply sunscreen daily, even on cloudy days, to protect your skin from UV damage.
+        </p>
+
+    </div>
+
+    <div class="tip-card">
+
+        <div class="tip-icon">😴</div>
+
+        <h4>Remove Makeup</h4>
+
+        <p>
+            Always remove your makeup before sleeping to prevent clogged pores and breakouts.
+        </p>
+
+    </div>
+
+</div>
+<!-- SUCCESS POPUP -->
+<div id="cartPopup" class="cart-popup">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">✓</div>
+
+        <h4>Added to Cart!</h4>
+
+        <p>Item berjaya dimasukkan 🛒</p>
+
+    </div>
+
+</div>
+
+<!-- LOGOUT POPUP -->
+<div id="logoutPopup" class="cart-popup" style="display:none;">
+
+    <div class="cart-popup-box">
+
+        <div class="check-icon">💖</div>
+
+        <h4>Logout?</h4>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div id="logoutButtons">
+
+            <button class="btn btn-outline-dark"
+            onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button class="btn btn-pink"
+            onclick="confirmLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+const cartKey = currentUser
+    ? `cart_${currentUser.name}`
+    : "cart_guest";
+
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+function addToCart(name, price, image) {
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: parseFloat(price.replace('RM','')),
+            qty: 1,
+            image: image
+        });
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+    updateCartBadge();
+    showPopup();
+}
+
+function updateCartBadge(){
+
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+    const cartKey = currentUser
+        ? `cart_${currentUser.name}`
+        : "cart_guest";
+
+    let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+    document.getElementById("cartCount").innerText =
+        cart.reduce((total,item)=>total+item.qty,0);
+
+}
+
+function viewCart() {
+    window.location.href = "cart.html";
+}
+
+function buyNow(name, price, image){
+    let cleanPrice = parseFloat(price.toString().replace('RM',''));
+
+    let item = {
+        name: name,
+        price: cleanPrice,
+        qty: 1,
+        image: image
+    };
+
+    localStorage.setItem("checkoutItems", JSON.stringify([item]));
+    window.location.href = "checkout.html";
+}
+
+function showPopup(){
+    let popup = document.getElementById("cartPopup");
+    popup.style.display = "flex";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 1200);
+}
+
+updateCartBadge();
+
+/* LOGIN STATUS */
+window.addEventListener("DOMContentLoaded", () => {
+    const status = document.getElementById("userStatus");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const currentUser = JSON.parse(localStorage.getItem("userSession"));
+
+    if(currentUser && currentUser.name) {
+        status.innerText = `Hi, ${currentUser.name} 💎`;
+        logoutBtn.style.display = "inline-block";
+
+        document.querySelector('a[href="login.html"]').style.display = "none";
+        document.querySelector('a[href="register.html"]').style.display = "none";
+    } else {
+        status.innerText = "Guest";
+        logoutBtn.style.display = "none";
+    }
+});
+
+function logout(){
+
+    document.getElementById("logoutPopup").style.display="flex";
+
+}
+
+function closeLogoutPopup(){
+
+    document.getElementById("logoutPopup").style.display="none";
+
+}
+
+function confirmLogout(){
+
+    localStorage.removeItem("userSession");
+
+    document.querySelector("#logoutPopup .check-icon").innerHTML="✓";
+
+    document.querySelector("#logoutPopup h4").innerHTML="Logged Out!";
+
+    document.querySelector("#logoutPopup p").innerHTML=
+    "See you again at ISMAÉ Beauty 💖";
+
+    document.getElementById("logoutButtons").style.display="none";
+
+    setTimeout(()=>{
+
+        document.getElementById("logoutButtons").style.display="flex";
+        window.location.reload();
+
+    },1200);
+
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 300){
+            topBtn.style.display = "block";
+        }else{
+            topBtn.style.display = "none";
+        }
+
+    });
+
+    topBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    });
+
+});
+
+function scrollProducts(id,direction){
+
+    const container =
+    document.getElementById(id);
+
+    container.scrollBy({
+        left:300 * direction,
+        behavior:'smooth'
+    });
+
+    setTimeout(() => {
+        updateArrows(id);
+    },300);
+
+}
+
+function updateArrows(id){
+
+    const container =
+    document.getElementById(id);
+
+    const wrapper =
+    container.parentElement;
+
+    const leftBtn =
+    wrapper.querySelector('.left');
+
+    const rightBtn =
+    wrapper.querySelector('.right');
+
+    const maxScroll =
+    container.scrollWidth -
+    container.clientWidth;
+
+    leftBtn.classList.remove('show');
+    rightBtn.classList.remove('show');
+
+    if(container.scrollLeft > 10){
+        leftBtn.classList.add('show');
+    }
+
+    if(container.scrollLeft < maxScroll - 10){
+        rightBtn.classList.add('show');
+    }
+
+}
+
+window.addEventListener("load",()=>{
+
+
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+<footer class="text-center mt-5">
+    <p>© 2026 ISMAÉ Beauty</p>
+</footer>
+
+<button id="topBtn" title="Back to Top">
+    ↑
+</button>
+
+
+
